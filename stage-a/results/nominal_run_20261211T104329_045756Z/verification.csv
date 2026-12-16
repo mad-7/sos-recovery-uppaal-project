@@ -1,0 +1,14 @@
+query_id,formula,verdict,exit_code,elapsed_seconds,model_sha256,scenario,policy,log
+Q001,E<> R0.DeliveryComplete or R1.DeliveryComplete or R2.DeliveryComplete,SATISFIED,0,0.129328,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q001.log
+Q002,E<> R0.BatteryFailure or R1.BatteryFailure or R2.BatteryFailure,NOT_SATISFIED,0,0.242005,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q002.log
+Q003,E<> R0.HelpMode or R1.HelpMode or R2.HelpMode,SATISFIED,0,0.126152,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q003.log
+Q004,E<> R0.RecoveryHandover or R1.RecoveryHandover or R2.RecoveryHandover,NOT_SATISFIED,0,0.333968,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q004.log
+Q005,E<> R0.CoordinatedDelivery or R1.CoordinatedDelivery or R2.CoordinatedDelivery,SATISFIED,0,0.319787,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q005.log
+Q006,E<> deliveryCoordinator.FailedDelivery,SATISFIED,0,0.148509,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q006.log
+Q007,E<> success + fail > 0,SATISFIED,0,0.115733,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q007.log
+Q008,A[] not deadlock,SATISFIED,0,0.430252,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q008.log
+Q009,"A[] forall (r:int[0,N_ROBOTS-1]) battery[r] >= 0",SATISFIED,0,0.269338,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q009.log
+Q010,A[] deliveryCoordinator.AssigningRobot imply best_robot >= 0 and best_robot < N_ROBOTS,SATISFIED,0,0.236267,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q010.log
+Q011,R0.BatteryFailure --> R0.reset,SATISFIED,0,0.266661,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q011.log
+Q012,R1.BatteryFailure --> R1.reset,SATISFIED,0,0.327025,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q012.log
+Q013,R2.BatteryFailure --> R2.reset,SATISFIED,0,0.267558,314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc,bounded-baseline,legacy,Q013.log

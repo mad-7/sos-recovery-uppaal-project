@@ -1,0 +1,9 @@
+query_id,formula,verdict,exit_code,elapsed_seconds,model_sha256,scenario,policy,log
+Q001,E<> R0.BatteryFailure or R1.BatteryFailure or R2.BatteryFailure,SATISFIED,0,62.906098,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q001.log
+Q002,E<> R0.RecoveryHandover or R1.RecoveryHandover or R2.RecoveryHandover,SATISFIED,0,82.384843,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q002.log
+Q003,E<> deliveryCoordinator.MonitoringDelivery and helpR > 0,TIMEOUT,,301.096337,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q003.log
+Q004,E<> (R0.BatteryFailure or R1.BatteryFailure or R2.BatteryFailure) and deliveryCoordinator.Canceling,SATISFIED,0,85.495064,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q004.log
+Q005,A[] not deadlock,NOT_SATISFIED,0,88.954485,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q005.log
+Q006,R0.BatteryFailure --> R0.reset,NOT_SATISFIED,0,60.882650,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q006.log
+Q007,R1.BatteryFailure --> R1.reset,NOT_SATISFIED,0,59.991226,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q007.log
+Q008,R2.BatteryFailure --> R2.reset,NOT_SATISFIED,0,62.290949,af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea,sos-battery-16-60-arrayfix,legacy,Q008.log

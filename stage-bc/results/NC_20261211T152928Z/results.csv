@@ -1,0 +1,194 @@
+config_id,stage,scenario,policy,N,DELAY_MAX,RECOVERY_DEADLINE,requirement,formula,verdict,value,seconds,exit_code,model_sha256
+NC_ack,NC,S1,P,3,1,40,C1,E<> accepted,SATISFIED,,0.10,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.14,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C3,E<> sos_seen,SATISFIED,,0.23,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.36,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C5,E<> transfer_seen,SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.12,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C7,E<> mission_success,SATISFIED,,0.16,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.14,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C10,E<> helper_assigned,SATISFIED,,0.14,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,C11,E<> recoveryObserver.Watching,SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),SATISFIED,,0.16,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",SATISFIED,,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),SATISFIED,,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.12,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.12,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,T1,A[] not transfer_before_ack,NOT_SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,T2,A[] not duplicate_effect,SATISFIED,,0.16,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.15,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.14,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,7,0.12,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_ack,NC,S1,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.13,0,74be95e86477e88496be249b02486a86379b96d2b7ce02ee8f1ca4f4f446cb44
+NC_dupcust,NC,S1,P,3,1,40,C1,E<> accepted,SATISFIED,,0.17,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.17,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C3,E<> sos_seen,SATISFIED,,0.15,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.13,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C5,E<> transfer_seen,SATISFIED,,0.13,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.14,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C7,E<> mission_success,SATISFIED,,0.12,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C10,E<> helper_assigned,SATISFIED,,0.11,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,C11,E<> recoveryObserver.Watching,SATISFIED,,0.12,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",NOT_SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",NOT_SATISFIED,,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),SATISFIED,,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.08,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.08,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,T1,A[] not transfer_before_ack,SATISFIED,,0.08,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,T2,A[] not duplicate_effect,SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_dupcust,NC,S1,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.09,0,ee6ec97dd39e5cb7b12c94e0d40eee2c891454eeb05845ed1b366c0bfcc80e2a
+NC_notimeout,NC,S7,P,3,1,40,C1,E<> accepted,SATISFIED,,0.08,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.09,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C3,E<> sos_seen,SATISFIED,,0.10,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.09,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.15,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.33,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C7,E<> mission_success,NOT_SATISFIED,,0.19,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.14,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C10,E<> helper_assigned,SATISFIED,,0.14,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,C11,E<> recoveryObserver.Watching,SATISFIED,,0.12,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),NOT_SATISFIED,,0.11,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",SATISFIED,,0.11,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",SATISFIED,,0.11,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),SATISFIED,,0.11,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.10,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P4,accepted --> (mission_success or mission_failed),NOT_SATISFIED,,0.10,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),NOT_SATISFIED,,0.09,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.10,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.22,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.13,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,T1,A[] not transfer_before_ack,SATISFIED,,0.10,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,T2,A[] not duplicate_effect,SATISFIED,,0.11,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.12,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.12,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,,0.10,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_notimeout,NC,S7,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.12,0,3b5343bff53d7e3426d69c7804c60515f7bede4fbf5ec5adee2c1015b91fa96e
+NC_dupdone,NC,S0,P,3,1,40,C1,E<> accepted,SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C3,E<> sos_seen,NOT_SATISFIED,,0.14,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C7,E<> mission_success,SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C10,E<> helper_assigned,NOT_SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,C11,E<> recoveryObserver.Watching,NOT_SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),SATISFIED,,0.09,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.09,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.09,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,T1,A[] not transfer_before_ack,SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,T2,A[] not duplicate_effect,NOT_SATISFIED,,0.11,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,n/a,0.10,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone,NC,S0,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,21,0.09,0,a4e5a32025834c3f9456fff9303085a2b3d8c2b75b448b95fd4ef8b2a87333e0
+NC_dupdone_idem,NC,S0,P,3,1,40,C1,E<> accepted,SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.10,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C3,E<> sos_seen,NOT_SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C7,E<> mission_success,SATISFIED,,0.08,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C10,E<> helper_assigned,NOT_SATISFIED,,0.08,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,C11,E<> recoveryObserver.Watching,NOT_SATISFIED,,0.12,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),SATISFIED,,0.12,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",SATISFIED,,0.12,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",SATISFIED,,0.10,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),SATISFIED,,0.10,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.18,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.15,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.12,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.14,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,T1,A[] not transfer_before_ack,SATISFIED,,0.14,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,T2,A[] not duplicate_effect,SATISFIED,,0.14,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.12,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.21,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,n/a,0.11,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_dupdone_idem,NC,S0,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,21,0.10,0,d3e472058ee805415d48b4a743b62c5f8fe412704f0ec7f9acc4cbc19ccdbe64
+NC_legacy,NC,S2,LEGACY,3,1,40,C1,E<> accepted,SATISFIED,,0.11,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.10,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C3,E<> sos_seen,SATISFIED,,0.09,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.10,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C5,E<> transfer_seen,SATISFIED,,0.15,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.15,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C7,E<> mission_success,SATISFIED,,0.14,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.11,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C10,E<> helper_assigned,SATISFIED,,0.22,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,C11,E<> recoveryObserver.Watching,SATISFIED,,0.25,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),SATISFIED,,0.21,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",SATISFIED,,0.24,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",SATISFIED,,0.16,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),NOT_SATISFIED,,0.14,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.12,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.32,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.28,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.15,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.13,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.12,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,T1,A[] not transfer_before_ack,SATISFIED,,0.11,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,T2,A[] not duplicate_effect,SATISFIED,,0.11,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.11,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.21,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_legacy,NC,S2,LEGACY,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.21,0,73835039e91975c626b6d44961b763513479af50069ea49b73795c496e5b20a3
+NC_noobserver,NC,S1,P,3,1,40,C1,E<> accepted,SATISFIED,,0.20,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C2,E<> pickup_seen,SATISFIED,,0.31,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C3,E<> sos_seen,SATISFIED,,0.21,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C4,E<> help_seen,NOT_SATISFIED,,0.22,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C5,E<> transfer_seen,SATISFIED,,0.17,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C6,E<> recovery_aborted,NOT_SATISFIED,,0.27,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C7,E<> mission_success,SATISFIED,,0.20,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.27,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C9,E<> help_active,NOT_SATISFIED,,0.24,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,C10,E<> helper_assigned,SATISFIED,,0.25,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P1,A[] (deadlock imply (mission_success or mission_failed)),SATISFIED,,0.24,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))",SATISFIED,,0.20,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)",SATISFIED,,0.17,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P3a,A[] (helper_assigned imply helper_eligible_at_assignment),SATISFIED,,0.19,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary)),SATISFIED,,0.18,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.18,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P7a,A[] (mission_success imply delivered_at_goal),SATISFIED,,0.12,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P7b,A[] not (mission_success and mission_failed),SATISFIED,,0.13,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,P8,A[] (help_active imply (helper != primary and owner == primary)),SATISFIED,,0.13,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,T1,A[] not transfer_before_ack,SATISFIED,,0.14,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,T2,A[] not duplicate_effect,SATISFIED,,0.17,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]",SATISFIED,,0.22,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.14,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f
+NC_noobserver,NC,S1,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.11,0,c5bcc529684888789b8d91a4476558cba582c863c57132cd34e0136fdf1dbd0f

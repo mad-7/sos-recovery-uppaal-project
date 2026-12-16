@@ -1,0 +1,12 @@
+Options for the verification:
+  Generating no trace
+  Search order is breadth first
+  Using conservative space optimisation
+  Seed is 1796985809
+  State space representation uses minimal constraint systems with future testing
+  Using HashMap + Compress integers for discrete state storage
+[2K
+Verifying formula 1 at C:\Users\PC\Downloads\A_Timed_Automata_Framework_for_SOS_Recovery_andCooperative_Assistance_in_Multi_Robot_Delivery__1_\experiments\results\run_20261211T104329_045756Z\Q001.q:1
+[2K -- Formula is satisfied.
+
+--- STDERR ---

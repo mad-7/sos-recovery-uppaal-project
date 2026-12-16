@@ -1,0 +1,10 @@
+position,requirement_id,formula
+Q001,C7,E<> mission_success
+Q002,C8,E<> mission_failed
+Q003,C5,E<> transfer_seen
+Q004,P4,accepted --> (mission_success or mission_failed)
+Q005,P5,sos_pending --> (transfer_confirmed or recovery_aborted)
+Q006,P6,A[] not recoveryObserver.Error
+Q007,G1,accepted --> mission_success
+Q008,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr
+Q009,M1,sup{mission_success}: final_battery

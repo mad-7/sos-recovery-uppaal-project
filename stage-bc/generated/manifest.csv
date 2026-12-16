@@ -1,0 +1,135 @@
+config_id,stage,scenario,policy,N,DELAY_MAX,RECOVERY_DEADLINE,battery,purpose,model,queries
+S0_P,B,S0,P,3,1,40,30 30 30,nominal feasible delivery,generated/models/S0_P.xml,generated/queries/full.q
+S1_P,B,S1,P,3,1,40,30 12 25,"SOS after pickup, eligible helper",generated/models/S1_P.xml,generated/queries/full.q
+S2_P,B,S2,P,3,1,40,30 5 5,"SOS, no eligible helper",generated/models/S2_P.xml,generated/queries/full.q
+S3_P,B,S3,P,3,1,40,30 30 30,HELP with capable assistant,generated/models/S3_P.xml,generated/queries/full.q
+S4_P,B,S4,P,3,1,40,30 5 5,"HELP, no assistant",generated/models/S4_P.xml,generated/queries/full.q
+S5_P,B,S5,P,3,10,80,30 12 25,SOS with delays at DELAY_MAX = 10,generated/models/S5_P.xml,generated/queries/full.q
+S6_P,B,S6,P,3,1,40,30 12 25,omitted reply of the preferred helper,generated/models/S6_P.xml,generated/queries/full.q
+S7_P,B,S7,P,3,1,40,30 12 25,first transfer acknowledgement lost,generated/models/S7_P.xml,generated/queries/full.q
+S8below_P,B,S8,P,3,1,40,30 9 0,helper battery below requirement (9),generated/models/S8below_P.xml,generated/queries/full.q
+S8equal_P,B,S8,P,3,1,40,30 10 0,helper battery equal requirement (10),generated/models/S8equal_P.xml,generated/queries/full.q
+S8above_P,B,S8,P,3,1,40,30 11 0,helper battery above requirement (11),generated/models/S8above_P.xml,generated/queries/full.q
+S9below_P,B,S9,P,3,0,2,30 30 20,deadline below recovery duration (D_R = 2),generated/models/S9below_P.xml,generated/queries/full.q
+S9equal_P,B,S9,P,3,0,3,30 30 20,deadline equal recovery duration (D_R = 3),generated/models/S9equal_P.xml,generated/queries/full.q
+S9above_P,B,S9,P,3,0,4,30 30 20,deadline above recovery duration (D_R = 4),generated/models/S9above_P.xml,generated/queries/full.q
+S1_B0,B,S1,B0,3,1,40,30 12 25,policy B0,generated/models/S1_B0.xml,generated/queries/full.q
+S3_B0,B,S3,B0,3,1,40,30 30 30,policy B0 (HELP disabled),generated/models/S3_B0.xml,generated/queries/full.q
+S1_B1,B,S1,B1,3,1,40,30 12 25,policy B1,generated/models/S1_B1.xml,generated/queries/full.q
+S3_B1,B,S3,B1,3,1,40,30 30 30,policy B1 (HELP disabled),generated/models/S3_B1.xml,generated/queries/full.q
+S3_P_noHELP,B,S3,P,3,1,40,30 30 30,ablation: HELP disabled under P,generated/models/S3_P_noHELP.xml,generated/queries/full.q
+NC_ack,NC,S1,P,3,1,40,30 12 25,custody switch without ack (expect T1 violated),generated/models/NC_ack.xml,generated/queries/full.q
+NC_dupcust,NC,S1,P,3,1,40,30 12 25,old custody claim not cleared (expect P2 violated),generated/models/NC_dupcust.xml,generated/queries/full.q
+NC_notimeout,NC,S7,P,3,1,40,30 12 25,no timeout or retry with lost ack (expect P5/P6 violated),generated/models/NC_notimeout.xml,generated/queries/full.q
+NC_dupdone,NC,S0,P,3,1,40,30 30 30,"duplicate terminal message, no idempotence (expect T2 violated)",generated/models/NC_dupdone.xml,generated/queries/full.q
+NC_dupdone_idem,NC,S0,P,3,1,40,30 30 30,duplicate terminal message with idempotence (expect T2 holds),generated/models/NC_dupdone_idem.xml,generated/queries/full.q
+NC_legacy,NC,S2,LEGACY,3,1,40,30 5 5,helper selection without eligibility (expect P3a violated),generated/models/NC_legacy.xml,generated/queries/full.q
+NC_noobserver,NC,S1,P,3,1,40,30 12 25,controller without observer (coverage must match S1_P),generated/models/NC_noobserver.xml,generated/queries/noobs.q
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,30 12,parameter sweep,generated/models/SW_N2_d1_R20_B0.xml,generated/queries/sweep.q
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,30 12,parameter sweep,generated/models/SW_N2_d1_R20_B1.xml,generated/queries/sweep.q
+SW_N2_d1_R20_P,C,S1,P,2,1,20,30 12,parameter sweep,generated/models/SW_N2_d1_R20_P.xml,generated/queries/sweep.q
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,30 12,parameter sweep,generated/models/SW_N2_d1_R40_B0.xml,generated/queries/sweep.q
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,30 12,parameter sweep,generated/models/SW_N2_d1_R40_B1.xml,generated/queries/sweep.q
+SW_N2_d1_R40_P,C,S1,P,2,1,40,30 12,parameter sweep,generated/models/SW_N2_d1_R40_P.xml,generated/queries/sweep.q
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,30 12,parameter sweep,generated/models/SW_N2_d1_R80_B0.xml,generated/queries/sweep.q
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,30 12,parameter sweep,generated/models/SW_N2_d1_R80_B1.xml,generated/queries/sweep.q
+SW_N2_d1_R80_P,C,S1,P,2,1,80,30 12,parameter sweep,generated/models/SW_N2_d1_R80_P.xml,generated/queries/sweep.q
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,30 12,parameter sweep,generated/models/SW_N2_d5_R20_B0.xml,generated/queries/sweep.q
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,30 12,parameter sweep,generated/models/SW_N2_d5_R20_B1.xml,generated/queries/sweep.q
+SW_N2_d5_R20_P,C,S1,P,2,5,20,30 12,parameter sweep,generated/models/SW_N2_d5_R20_P.xml,generated/queries/sweep.q
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,30 12,parameter sweep,generated/models/SW_N2_d5_R40_B0.xml,generated/queries/sweep.q
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,30 12,parameter sweep,generated/models/SW_N2_d5_R40_B1.xml,generated/queries/sweep.q
+SW_N2_d5_R40_P,C,S1,P,2,5,40,30 12,parameter sweep,generated/models/SW_N2_d5_R40_P.xml,generated/queries/sweep.q
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,30 12,parameter sweep,generated/models/SW_N2_d5_R80_B0.xml,generated/queries/sweep.q
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,30 12,parameter sweep,generated/models/SW_N2_d5_R80_B1.xml,generated/queries/sweep.q
+SW_N2_d5_R80_P,C,S1,P,2,5,80,30 12,parameter sweep,generated/models/SW_N2_d5_R80_P.xml,generated/queries/sweep.q
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,30 12,parameter sweep,generated/models/SW_N2_d10_R20_B0.xml,generated/queries/sweep.q
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,30 12,parameter sweep,generated/models/SW_N2_d10_R20_B1.xml,generated/queries/sweep.q
+SW_N2_d10_R20_P,C,S1,P,2,10,20,30 12,parameter sweep,generated/models/SW_N2_d10_R20_P.xml,generated/queries/sweep.q
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,30 12,parameter sweep,generated/models/SW_N2_d10_R40_B0.xml,generated/queries/sweep.q
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,30 12,parameter sweep,generated/models/SW_N2_d10_R40_B1.xml,generated/queries/sweep.q
+SW_N2_d10_R40_P,C,S1,P,2,10,40,30 12,parameter sweep,generated/models/SW_N2_d10_R40_P.xml,generated/queries/sweep.q
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,30 12,parameter sweep,generated/models/SW_N2_d10_R80_B0.xml,generated/queries/sweep.q
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,30 12,parameter sweep,generated/models/SW_N2_d10_R80_B1.xml,generated/queries/sweep.q
+SW_N2_d10_R80_P,C,S1,P,2,10,80,30 12,parameter sweep,generated/models/SW_N2_d10_R80_P.xml,generated/queries/sweep.q
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,30 12 25,parameter sweep,generated/models/SW_N3_d1_R20_B0.xml,generated/queries/sweep.q
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,30 12 25,parameter sweep,generated/models/SW_N3_d1_R20_B1.xml,generated/queries/sweep.q
+SW_N3_d1_R20_P,C,S1,P,3,1,20,30 12 25,parameter sweep,generated/models/SW_N3_d1_R20_P.xml,generated/queries/sweep.q
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,30 12 25,parameter sweep,generated/models/SW_N3_d1_R40_B0.xml,generated/queries/sweep.q
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,30 12 25,parameter sweep,generated/models/SW_N3_d1_R40_B1.xml,generated/queries/sweep.q
+SW_N3_d1_R40_P,C,S1,P,3,1,40,30 12 25,parameter sweep,generated/models/SW_N3_d1_R40_P.xml,generated/queries/sweep.q
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,30 12 25,parameter sweep,generated/models/SW_N3_d1_R80_B0.xml,generated/queries/sweep.q
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,30 12 25,parameter sweep,generated/models/SW_N3_d1_R80_B1.xml,generated/queries/sweep.q
+SW_N3_d1_R80_P,C,S1,P,3,1,80,30 12 25,parameter sweep,generated/models/SW_N3_d1_R80_P.xml,generated/queries/sweep.q
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,30 12 25,parameter sweep,generated/models/SW_N3_d5_R20_B0.xml,generated/queries/sweep.q
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,30 12 25,parameter sweep,generated/models/SW_N3_d5_R20_B1.xml,generated/queries/sweep.q
+SW_N3_d5_R20_P,C,S1,P,3,5,20,30 12 25,parameter sweep,generated/models/SW_N3_d5_R20_P.xml,generated/queries/sweep.q
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,30 12 25,parameter sweep,generated/models/SW_N3_d5_R40_B0.xml,generated/queries/sweep.q
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,30 12 25,parameter sweep,generated/models/SW_N3_d5_R40_B1.xml,generated/queries/sweep.q
+SW_N3_d5_R40_P,C,S1,P,3,5,40,30 12 25,parameter sweep,generated/models/SW_N3_d5_R40_P.xml,generated/queries/sweep.q
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,30 12 25,parameter sweep,generated/models/SW_N3_d5_R80_B0.xml,generated/queries/sweep.q
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,30 12 25,parameter sweep,generated/models/SW_N3_d5_R80_B1.xml,generated/queries/sweep.q
+SW_N3_d5_R80_P,C,S1,P,3,5,80,30 12 25,parameter sweep,generated/models/SW_N3_d5_R80_P.xml,generated/queries/sweep.q
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,30 12 25,parameter sweep,generated/models/SW_N3_d10_R20_B0.xml,generated/queries/sweep.q
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,30 12 25,parameter sweep,generated/models/SW_N3_d10_R20_B1.xml,generated/queries/sweep.q
+SW_N3_d10_R20_P,C,S1,P,3,10,20,30 12 25,parameter sweep,generated/models/SW_N3_d10_R20_P.xml,generated/queries/sweep.q
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,30 12 25,parameter sweep,generated/models/SW_N3_d10_R40_B0.xml,generated/queries/sweep.q
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,30 12 25,parameter sweep,generated/models/SW_N3_d10_R40_B1.xml,generated/queries/sweep.q
+SW_N3_d10_R40_P,C,S1,P,3,10,40,30 12 25,parameter sweep,generated/models/SW_N3_d10_R40_P.xml,generated/queries/sweep.q
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,30 12 25,parameter sweep,generated/models/SW_N3_d10_R80_B0.xml,generated/queries/sweep.q
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,30 12 25,parameter sweep,generated/models/SW_N3_d10_R80_B1.xml,generated/queries/sweep.q
+SW_N3_d10_R80_P,C,S1,P,3,10,80,30 12 25,parameter sweep,generated/models/SW_N3_d10_R80_P.xml,generated/queries/sweep.q
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R20_B0.xml,generated/queries/sweep.q
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R20_B1.xml,generated/queries/sweep.q
+SW_N4_d1_R20_P,C,S1,P,4,1,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R20_P.xml,generated/queries/sweep.q
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R40_B0.xml,generated/queries/sweep.q
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R40_B1.xml,generated/queries/sweep.q
+SW_N4_d1_R40_P,C,S1,P,4,1,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R40_P.xml,generated/queries/sweep.q
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R80_B0.xml,generated/queries/sweep.q
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R80_B1.xml,generated/queries/sweep.q
+SW_N4_d1_R80_P,C,S1,P,4,1,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d1_R80_P.xml,generated/queries/sweep.q
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R20_B0.xml,generated/queries/sweep.q
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R20_B1.xml,generated/queries/sweep.q
+SW_N4_d5_R20_P,C,S1,P,4,5,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R20_P.xml,generated/queries/sweep.q
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R40_B0.xml,generated/queries/sweep.q
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R40_B1.xml,generated/queries/sweep.q
+SW_N4_d5_R40_P,C,S1,P,4,5,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R40_P.xml,generated/queries/sweep.q
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R80_B0.xml,generated/queries/sweep.q
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R80_B1.xml,generated/queries/sweep.q
+SW_N4_d5_R80_P,C,S1,P,4,5,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d5_R80_P.xml,generated/queries/sweep.q
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R20_B0.xml,generated/queries/sweep.q
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R20_B1.xml,generated/queries/sweep.q
+SW_N4_d10_R20_P,C,S1,P,4,10,20,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R20_P.xml,generated/queries/sweep.q
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R40_B0.xml,generated/queries/sweep.q
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R40_B1.xml,generated/queries/sweep.q
+SW_N4_d10_R40_P,C,S1,P,4,10,40,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R40_P.xml,generated/queries/sweep.q
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R80_B0.xml,generated/queries/sweep.q
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R80_B1.xml,generated/queries/sweep.q
+SW_N4_d10_R80_P,C,S1,P,4,10,80,30 12 25 18,parameter sweep,generated/models/SW_N4_d10_R80_P.xml,generated/queries/sweep.q
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R20_B0.xml,generated/queries/sweep.q
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R20_B1.xml,generated/queries/sweep.q
+SW_N5_d1_R20_P,C,S1,P,5,1,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R20_P.xml,generated/queries/sweep.q
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R40_B0.xml,generated/queries/sweep.q
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R40_B1.xml,generated/queries/sweep.q
+SW_N5_d1_R40_P,C,S1,P,5,1,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R40_P.xml,generated/queries/sweep.q
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R80_B0.xml,generated/queries/sweep.q
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R80_B1.xml,generated/queries/sweep.q
+SW_N5_d1_R80_P,C,S1,P,5,1,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d1_R80_P.xml,generated/queries/sweep.q
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R20_B0.xml,generated/queries/sweep.q
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R20_B1.xml,generated/queries/sweep.q
+SW_N5_d5_R20_P,C,S1,P,5,5,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R20_P.xml,generated/queries/sweep.q
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R40_B0.xml,generated/queries/sweep.q
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R40_B1.xml,generated/queries/sweep.q
+SW_N5_d5_R40_P,C,S1,P,5,5,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R40_P.xml,generated/queries/sweep.q
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R80_B0.xml,generated/queries/sweep.q
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R80_B1.xml,generated/queries/sweep.q
+SW_N5_d5_R80_P,C,S1,P,5,5,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d5_R80_P.xml,generated/queries/sweep.q
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R20_B0.xml,generated/queries/sweep.q
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R20_B1.xml,generated/queries/sweep.q
+SW_N5_d10_R20_P,C,S1,P,5,10,20,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R20_P.xml,generated/queries/sweep.q
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R40_B0.xml,generated/queries/sweep.q
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R40_B1.xml,generated/queries/sweep.q
+SW_N5_d10_R40_P,C,S1,P,5,10,40,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R40_P.xml,generated/queries/sweep.q
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R80_B0.xml,generated/queries/sweep.q
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R80_B1.xml,generated/queries/sweep.q
+SW_N5_d10_R80_P,C,S1,P,5,10,80,30 12 25 18 22,parameter sweep,generated/models/SW_N5_d10_R80_P.xml,generated/queries/sweep.q

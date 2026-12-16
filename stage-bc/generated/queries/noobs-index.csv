@@ -1,0 +1,26 @@
+position,requirement_id,formula
+Q001,C1,E<> accepted
+Q002,C2,E<> pickup_seen
+Q003,C3,E<> sos_seen
+Q004,C4,E<> help_seen
+Q005,C5,E<> transfer_seen
+Q006,C6,E<> recovery_aborted
+Q007,C7,E<> mission_success
+Q008,C8,E<> mission_failed
+Q009,C9,E<> help_active
+Q010,C10,E<> helper_assigned
+Q011,P1,A[] (deadlock imply (mission_success or mission_failed))
+Q012,P2a,"A[] forall (i : int[0,N-1]) forall (j : int[0,N-1]) (i != j imply not (carrier[i] and carrier[j]))"
+Q013,P2b,"A[] forall (i : int[0,N-1]) (carrier[i] imply owner == i)"
+Q014,P3a,A[] (helper_assigned imply helper_eligible_at_assignment)
+Q015,P3b,A[] (helper_assigned imply (helper >= 0 and helper != primary))
+Q016,P4,accepted --> (mission_success or mission_failed)
+Q017,P5,sos_pending --> (transfer_confirmed or recovery_aborted)
+Q018,P7a,A[] (mission_success imply delivered_at_goal)
+Q019,P7b,A[] not (mission_success and mission_failed)
+Q020,P8,A[] (help_active imply (helper != primary and owner == primary))
+Q021,T1,A[] not transfer_before_ack
+Q022,T2,A[] not duplicate_effect
+Q023,E1,"A[] forall (i : int[0,N-1]) energy_spent[i] == BATTERY0[i] - battery[i]"
+Q024,G1,accepted --> mission_success
+Q025,M1,sup{mission_success}: final_battery

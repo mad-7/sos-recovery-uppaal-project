@@ -1,0 +1,16 @@
+{
+  "created_utc": "20261211T104329_045756Z",
+  "verifyta": "C:\\Program Files (x86)\\UPPAAL-5.0.0\\bin\\verifyta.exe",
+  "verifyta_sha256": "4c8af2716ff61f3cf35c6d1dc408ccf306d44bb22478e104548a8f0f7a3febe5",
+  "version_label": "UPPAAL 5.0.0",
+  "model": "C:\\Users\\PC\\Downloads\\A_Timed_Automata_Framework_for_SOS_Recovery_andCooperative_Assistance_in_Multi_Robot_Delivery__1_\\experiments\\models\\baseline-bounded.xml",
+  "model_sha256": "314a75a7854c9720c781b401508d010a0c047e24cb4e8319698f513284cd64fc",
+  "query_source": "C:\\Users\\PC\\Downloads\\A_Timed_Automata_Framework_for_SOS_Recovery_andCooperative_Assistance_in_Multi_Robot_Delivery__1_\\experiments\\queries\\baseline-smoke.q",
+  "query_sha256": "d6715603e99b0b3fdd8e3c94f9c0b8f8074446f66d9098f0ce0ccfb0574eaef4",
+  "scenario": "bounded-baseline",
+  "policy": "legacy",
+  "engine_options": [],
+  "timeout_seconds": 300.0,
+  "resource_metrics": "Not sampled by this runner; retain verifier statistics where emitted",
+  "status": "completed"
+}

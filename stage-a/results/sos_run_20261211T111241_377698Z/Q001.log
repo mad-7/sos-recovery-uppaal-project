@@ -1,0 +1,68 @@
+Options for the verification:
+  Generating no trace
+  Search order is breadth first
+  Using conservative space optimisation
+  Seed is 1796987561
+  State space representation uses minimal constraint systems with future testing
+  Using HashMap + Compress integers for discrete state storage
+[2K
+Verifying formula 1 at C:\Users\PC\Downloads\A_Timed_Automata_Framework_for_SOS_Recovery_andCooperative_Assistance_in_Multi_Robot_Delivery__1_\experiments\results\run_20261211T111241_377698Z\Q001.q:1
+ -- Throughput: 18083 states/sec, Load: 93187 states[K
+ -- Throughput: 49454 states/sec, Load: 93163 states[K
+ -- Throughput: 55853 states/sec, Load: 120160 states[K
+ -- Throughput: 62004 states/sec, Load: 179498 states[K
+ -- Throughput: 87859 states/sec, Load: 182249 states[K
+ -- Throughput: 89698 states/sec, Load: 182249 states[K
+ -- Throughput: 76272 states/sec, Load: 223780 states[K
+ -- Throughput: 101139 states/sec, Load: 275665 states[K
+ -- Throughput: 93458 states/sec, Load: 343091 states[K
+ -- Throughput: 85874 states/sec, Load: 405396 states[K
+ -- Throughput: 95491 states/sec, Load: 467831 states[K
+ -- Throughput: 85156 states/sec, Load: 525127 states[K
+ -- Throughput: 77198 states/sec, Load: 576219 states[K
+ -- Throughput: 82594 states/sec, Load: 625864 states[K
+ -- Throughput: 83722 states/sec, Load: 676448 states[K
+ -- Throughput: 79851 states/sec, Load: 726681 states[K
+ -- Throughput: 68898 states/sec, Load: 757497 states[K
+ -- Throughput: 88456 states/sec, Load: 790785 states[K
+ -- Throughput: 88376 states/sec, Load: 824233 states[K
+ -- Throughput: 88987 states/sec, Load: 857707 states[K
+ -- Throughput: 90484 states/sec, Load: 891759 states[K
+ -- Throughput: 90396 states/sec, Load: 925690 states[K
+ -- Throughput: 89502 states/sec, Load: 959589 states[K
+ -- Throughput: 86039 states/sec, Load: 993154 states[K
+ -- Throughput: 95477 states/sec, Load: 1002377 states[K
+ -- Throughput: 96751 states/sec, Load: 1002375 states[K
+ -- Throughput: 80008 states/sec, Load: 1002374 states[K
+ -- Throughput: 99302 states/sec, Load: 1002374 states[K
+ -- Throughput: 98221 states/sec, Load: 1002377 states[K
+ -- Throughput: 98166 states/sec, Load: 1002376 states[K
+ -- Throughput: 97923 states/sec, Load: 1002376 states[K
+ -- Throughput: 98069 states/sec, Load: 1002376 states[K
+ -- Throughput: 99222 states/sec, Load: 1002376 states[K
+ -- Throughput: 95311 states/sec, Load: 1002377 states[K
+ -- Throughput: 104895 states/sec, Load: 985935 states[K
+ -- Throughput: 115648 states/sec, Load: 954360 states[K
+ -- Throughput: 83356 states/sec, Load: 922821 states[K
+ -- Throughput: 116242 states/sec, Load: 890763 states[K
+ -- Throughput: 117793 states/sec, Load: 858250 states[K
+ -- Throughput: 116807 states/sec, Load: 826123 states[K
+ -- Throughput: 115954 states/sec, Load: 794268 states[K
+ -- Throughput: 117001 states/sec, Load: 762253 states[K
+ -- Throughput: 118169 states/sec, Load: 729930 states[K
+ -- Throughput: 126963 states/sec, Load: 682533 states[K
+ -- Throughput: 113115 states/sec, Load: 634921 states[K
+ -- Throughput: 112983 states/sec, Load: 592503 states[K
+ -- Throughput: 131487 states/sec, Load: 543135 states[K
+ -- Throughput: 132666 states/sec, Load: 492801 states[K
+ -- Throughput: 135943 states/sec, Load: 440834 states[K
+ -- Throughput: 141154 states/sec, Load: 383685 states[K
+ -- Throughput: 143645 states/sec, Load: 326222 states[K
+ -- Throughput: 145494 states/sec, Load: 268894 states[K
+ -- Throughput: 150190 states/sec, Load: 218612 states[K
+ -- Throughput: 148141 states/sec, Load: 182249 states[K
+ -- Throughput: 137530 states/sec, Load: 178754 states[K
+ -- Throughput: 201095 states/sec, Load: 91124 states[K
+[2K -- Formula is satisfied.
+
+--- STDERR ---

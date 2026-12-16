@@ -1,0 +1,14 @@
+{
+  "title": "UPPAAL models and verification campaign for SOS recovery and cooperative assistance in multi-robot delivery",
+  "upload_type": "software",
+  "description": "Models, queries, generator and runner scripts, and raw UPPAAL 5.0.0 verifier logs (1,697 instrumented-model queries plus the baseline audit) behind the paper on formal specification and verification of SOS recovery and cooperative assistance for wireless mobile collaborative robots in Industry 4.0 delivery.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {"name": "Kahoul, Mahdi", "affiliation": "LINFI Laboratory, Mohamed Khider University, Biskra, Algeria; Sapienza University of Rome, Italy"},
+    {"name": "Ramdani, Mohamed", "affiliation": "LINFI Laboratory, Mohamed Khider University, Biskra, Algeria"},
+    {"name": "Kahloul, Laid", "affiliation": "LINFI Laboratory, Mohamed Khider University, Biskra, Algeria"},
+    {"name": "Khalgui, Mohamed", "affiliation": "German International University, Berlin, Germany"}
+  ],
+  "keywords": ["timed automata", "UPPAAL", "formal verification", "mobile collaborative robots", "Industry 4.0", "multi-robot delivery"]
+}

@@ -1,0 +1,1314 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nta>
+	<declaration>// PATCHED COPY (bounded baseline), derived from baseline-query-ready.xml:
+//  (1) Init resets energy_used at each new mission (was unbounded -> integer overflow).
+//  (2) success/fail latch to 1 instead of incrementing (monitor-only counters, never read in guards).
+// === Constants === 
+const int N_ROBOTS = 3; // Number of delivery robots
+const int N_RECEIVERS = N_ROBOTS + 2; // Robots + User + Monitor
+const int INIT_ID = N_RECEIVERS - 1;  // ID used for initialization
+const int N_MONITOR = 5;              // Index for monitoring 
+const int I = 4;            
+
+// === Global Variables ===
+int i;                            // Generic loop counter
+int success = 0;                  // Count of successful deliveries
+int fail = 0;                     // Count of failed deliveries
+int energy_used = 0;              // Total energy consumed
+int best_robot = -1;              // ID of selected robot for delivery
+int helpR = 0 ;                   // Number of helpers used in coo-delivery
+int bestR[1];                     // Used for cooperative delivery role
+int threshold = 15 ;              // Low level of battery
+// Robot monitoring
+int recv_battery;                // For displaying/receiving robot battery
+int recv_x; int recv_y;          // Received robot coordinates
+
+// Battery tracking arrays
+int battery[N_ROBOTS] = {1, 1, 1};  
+int battery_start[N_ROBOTS]= {-1, -1, -1}; // Start battery
+int battery_end[N_ROBOTS]= {-1, -1, -1};   // End battery
+int battery_used[N_ROBOTS]= {-1, -1, -1};  // Consumed battery
+
+// Position tracking
+int pos_x[N_ROBOTS];  // Current robot x positions
+int pos_y[N_ROBOTS];  // Current robot y positions       
+
+// Delivery task info
+int sender_x = 3;     // Sender x coordinate 
+int sender_y = 6 ;    // Sender y coordinate
+int target_x  = 9;    // Target x coordinate
+int target_y = 5;     // Target y coordinate        
+
+// Delivery received from user
+int recv_sender_x;               
+int recv_sender_y;
+int recv_target_x; 
+int recv_target_y;
+
+// === Coordination flags ===
+int nR, k, coo, j;              // Counters for coordination/assistance
+int recieved_id;                // Robot ID for assigned delivery
+int a ;                         // Loop counters for assignment/broadcast
+int  response;                     
+bool request_sent[N_ROBOTS];    // Flags for request sent status
+bool doneR[N_RECEIVERS];        // Done receiving delivery
+bool no_R[N_RECEIVERS];         // No robot could take the job
+bool help[N_ROBOTS - 1];        // Robot has helped in co-delivery
+bool sos[N_ROBOTS - 1];         // Robot in SOS state
+bool leader[N_ROBOTS];          // Leader in cooperative delivery
+bool assisst[N_ROBOTS];         // Assisting flag in co-delivery
+bool done_monitore = false ;
+
+// === Channels ===
+chan request[N_ROBOTS];                      // Broadcast delivery request
+chan delivery_assignment[N_ROBOTS];          // Assign robot to delivery
+chan start_delivery[N_ROBOTS];               // Start delivery
+chan complete_monitor[N_ROBOTS];             // Notify monitor on complete
+chan start_monitor[N_ROBOTS];                // Notify monitor on start
+chan sos_alert[N_ROBOTS];                    // Robot sends SOS
+chan exclude[N_ROBOTS];                      // Exclude robot from retry
+chan standby[N_ROBOTS];                      // Put robot in standby
+chan retry[N_ROBOTS];                        // Retry delivery
+chan timeout[N_ROBOTS];                      // Timeout channel
+chan start_timer, end_timer;                 // Global timers
+chan delivery_success[N_RECEIVERS];          // Notify success
+chan done_delivery[N_MONITOR];                      // For IU success cases
+chan delivery_failed[N_MONITOR];                    // For IU fail cases
+chan no_robot[N_RECEIVERS];                  // Notify no robot accepted
+chan init_done, restart, cancel_delivery;    // Init/reset/cancel events
+chan delivery_complete, coo_delivery_complete; // End delivery (normal/co-op)
+chan handover_ready;                         // Ready to start delivery
+chan broadcast_help[N_ROBOTS];               // Broadcast SOS help
+chan sos_recovery_request[N_ROBOTS];         // Ask another robot to help
+chan create_request;                         // User creates request
+chan coop_delivery;                          // Cooperative delivery in progress
+chan help_request;                           // Request from failed robot
+chan failured;                               // General failure reporting
+chan done_monitores[N_ROBOTS];
+// === functions ===
+
+// Distance between two points (squared)
+int dist(int x1, int y1, int x2, int y2) {
+    return (x1 - x2)*(x1 - x2) + (y1 - y2)*(y1 - y2);
+}
+
+// Reset all request_sent flags
+void reset_requests() {
+    for (i = 0; i &lt; N_ROBOTS; i++) {
+        request_sent[i] = 0;
+    }
+}
+
+// Select best robot for delivery based on battery and distance
+void select_best_robot() {
+    int max_battery = -1;
+    int min_distance = 100;
+    int chosen_id = -1;
+
+    for (i = 0; i &lt; N_ROBOTS; i++) {
+        int d = dist(pos_x[i], pos_y[i], sender_x, sender_y);
+        if (battery[i] &gt; max_battery) {
+            max_battery = battery[i];
+            min_distance = d;
+            chosen_id = i;
+        }
+        else if (battery[i] == max_battery) {
+            if (d &lt; min_distance) {
+                min_distance = d;
+                chosen_id = i;
+            }
+            else if (d == min_distance &amp;&amp; (chosen_id == -1 || i &lt; chosen_id)) {
+                chosen_id = i; // tie-breaker: lower ID
+            }
+        }
+    }
+
+    best_robot = chosen_id;
+}
+
+// Select co-delivery robot (excluding best_robot)
+int co_best_robot = -2;
+
+void select_co_best_robot() {
+    int max_battery = -1;
+    int min_distance = 100;
+    int chosen_id = -2;
+
+    for (i = 0; i &lt; N_ROBOTS; i++) {
+        if (i != best_robot) {
+            int d = dist(pos_x[i], pos_y[i], pos_x[best_robot], pos_y[best_robot]);
+            if (battery[i] &gt; max_battery) {
+                max_battery = battery[i];
+                min_distance = d;
+                chosen_id = i;
+            } else if (battery[i] == max_battery) {
+                if (d &lt; min_distance) {
+                    min_distance = d;
+                    chosen_id = i;
+                } else if (d == min_distance &amp;&amp; (chosen_id == -2 || i &lt; chosen_id)) {
+                    chosen_id = i;
+                }
+            }
+        }
+    }
+
+    co_best_robot = chosen_id;
+}
+
+// Select helper robot for SOS recovery
+int sos_best_robot = -3;
+
+void select_sos_best_robot() {
+    int max_battery = -1;
+    int min_distance = 100;
+    int chosen_id = -1;
+
+    for (i = 0; i &lt; N_ROBOTS; i++) {
+        if (i != best_robot) {
+            int d = dist(pos_x[i], pos_y[i], pos_x[best_robot], pos_y[best_robot]);
+            if (battery[i] &gt; max_battery) {
+                max_battery = battery[i];
+                min_distance = d;
+                chosen_id = i;
+            } else if (battery[i] == max_battery) {
+                if (d &lt; min_distance) {
+                    min_distance = d;
+                    chosen_id = i;
+                } else if (d == min_distance &amp;&amp; (chosen_id == -1 || i &lt; chosen_id)) {
+                    chosen_id = i;
+                }
+            }
+        }
+    }
+
+    sos_best_robot = chosen_id;
+}
+
+// Simple random number generator (for test init)
+int seed = 7; 
+int next_random() {
+    seed = (seed * 17 + 23) % 100;  // Simple linear congruential generator
+    return seed;
+}
+
+// Reset battery tracking arrays
+void init_monitoring() {
+    for (i = 0; i &lt; N_ROBOTS; i++) {
+        battery_start[i] = -1;
+        battery_end[i] = -1;
+        battery_used[i] = -1;
+    }
+}
+</declaration>
+	<template>
+		<name x="5" y="5">ClientInterface</name>
+		<declaration>//// Template:  ClientInterface
+// Represents a simulated user sending a delivery request and awaiting a result.
+ 
+//// Key states:
+// - idle: Initial state to send a delivery request.
+// - SendingRequest: Sends request to the DeliveryCoordinator, passing sender/target coordinates.
+// - WaitingRobot: Waiting to know if any robot is available.
+// - PreformingHandover: Indicates that a robot has been selected and is ready to receive the object.
+// - WaitingDeliveryResult: Waiting for the outcome of the delivery process.
+// - Cancelled: The request failed (no robot or delivery failure).
+
+//// Key transitions:
+// idle → SendingRequest: User starts the delivery by sending 'create_request!' with position data.
+
+// SendingRequest → WaitingRobot: Request sent; waiting for assignment.
+
+// WaitingRobot → PreformingHandover: 'handover_ready!' indicates a robot is ready.
+
+// PreformingHandover → WaitingDeliveryResult: Waiting for final success/failure result.
+
+// WaitingDeliveryResult → idle: On successful delivery (delivery_success).
+
+// WaitingRobot or WaitingDeliveryResult → Cancelled: If no robot accepts (no_robot) or delivery fails (delivery_failed).
+
+// Cancelled → idle: Resets the user after failure.
+</declaration>
+		<location id="id0" x="-306" y="-8">
+			<name x="-316" y="-42">idle</name>
+		</location>
+		<location id="id1" x="-8" y="-8">
+			<name x="-50" y="-42">SendingRequest</name>
+		</location>
+		<location id="id2" x="102" y="-8">
+			<name x="92" y="-42">WaitingRobot</name>
+		</location>
+		<location id="id3" x="272" y="-8">
+			<name x="238" y="-42">PreformingHandover</name>
+		</location>
+		<location id="id4" x="272" y="238">
+			<name x="196" y="196">WaitingDeliveryResult</name>
+		</location>
+		<location id="id5" x="-306" y="238">
+			<name x="-316" y="204">Cancelled</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id6">
+			<source ref="id5" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="-331" y="157">delivery_failed[N_ROBOTS]?</label>
+			<nail x="-306" y="110" />
+			<nail x="-306" y="110" />
+		</transition>
+		<transition id="id7">
+			<source ref="id4" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="-76" y="76">delivery_success[N_ROBOTS]?</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2" />
+			<target ref="id5" />
+			<label kind="synchronisation" x="357" y="68">no_robot[N_ROBOTS]?</label>
+			<nail x="102" y="-85" />
+			<nail x="391" y="-85" />
+			<nail x="391" y="280" />
+			<nail x="-93" y="280" />
+			<nail x="-306" y="280" />
+		</transition>
+		<transition id="id9">
+			<source ref="id4" />
+			<target ref="id5" />
+			<label kind="synchronisation" x="-85" y="221">no_robot[N_ROBOTS]?</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id3" />
+			<target ref="id4" />
+		</transition>
+		<transition id="id11">
+			<source ref="id2" />
+			<target ref="id3" />
+			<label kind="guard" x="127" y="-8">a == N_ROBOTS</label>
+			<label kind="synchronisation" x="127" y="-25">handover_ready!</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id1" />
+			<target ref="id2" />
+		</transition>
+		<transition id="id13">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="-246" y="-25">create_request!</label>
+			<label kind="assignment" x="-272" y="-102">recv_sender_x = sender_x,
+recv_sender_y = sender_y,
+recv_target_x = target_x,
+recv_target_y = target_y</label>
+		</transition>
+	</template>
+	<template>
+		<name>DeliveryCoordinator</name>
+		<declaration>// Template: DeliveryCoordinator
+// Acts as the central coordinator for the delivery system.Receives user requests, broadcasts to all robots, selects the best one, manages SOS recovery, and reports success or failure to the user.
+
+// Throughout: Uses counters `i` ,`r`, `rep`, `twait` to track iterations, assignments, and retries.
+clock t;
+int i;
+int r;
+clock twait ;
+
+void nextRobot() {
+  i++;
+  r++;
+}
+
+// Key states:
+// - Idle: Waiting for ClientInterface request .
+// - ReceivingRequest: Receiving delivery positions from user.
+// - BroadcastingRequest: Sends the request to all robots.
+// - AssigningRobot: Sends the delivery assignment to selected best robot and standby to others.
+// - WaitingHandover: Waiting for robot to confirm arrival via .
+// - StartingDelivery: Starts delivery to the target .
+// - MonitoringDelivery: Monitors progress of delivery or listens for alerts.
+// - ReceivingSOS: Received SOS alert from RobotController prepares to recover.
+// - AssigningSOSRobot: Assigns a second robot to help.
+// - WaitHandoverSOS: Waits for handover completion after SOS help.
+// - ReceivingHelpRequest / SelectingCoopRobot: Handles cooperative delivery coordination.
+// - CoordinatedDelivery: Waits for confirmation of success from cooperative delivery.
+// - ReceivingCompletion: Receives delivery completion signal.
+// - Canceling: No robot responded or recovery failed (timeout).
+// - FailedDelivery: Sends failure signal to the user.
+// - reset: Finalizing delivery and reporting result.
+
+// Key transitions:
+// Idle → ReceivingRequest: When ClientInterface sends a delivery request.
+
+// ReceivingRequest → BroadcastingRequest: Resets counters and prepares to send requests.
+
+// BroadcastingRequest → AssigningRobot: Calcule the best robot for the delivery .
+
+// AssigningRobot → WaitingHandover: Sends 'delivery_assignment[i]!' to selected robot.
+
+// WaitingHandover → StartingDelivery: When RobotController signals 'handover_ready?'.
+
+// StartingDelivery → MonitoringDelivery: Starts monitoring delivery.
+
+// MonitoringDelivery → ReceivingCompletion: On 'delivery_complete?'.
+
+// MonitoringDelivery → ReceivingSOS: On 'sos_alert?'.
+
+// ReceivingSOS → AssigningSOSRobot: Chooses helper robot for failed delivery.
+
+// AssigningSOSRobot → WaitHandoverSOS: Waits for helper to take over.
+
+// WaitHandoverSOS → MonitoringDelivery: Resumes normal monitoring.
+
+// ReceivingCompletion → reset → Idle: Ends the current cycle.
+
+// Canceling → FailedDelivery → Idle: If all attempts fail, report failure.
+
+</declaration>
+		<location id="id14" x="-561" y="-25">
+			<name x="-571" y="-55">Idle</name>
+			<urgent />
+		</location>
+		<location id="id15" x="-340" y="-25">
+			<name x="-408" y="-59">ReceivingRequest</name>
+		</location>
+		<location id="id16" x="-195" y="-25">
+			<name x="-263" y="-59">BroadcastingRequest</name>
+		</location>
+		<location id="id17" x="85" y="-25">
+			<name x="25" y="-59">AssigningRobot</name>
+		</location>
+		<location id="id18" x="425" y="-25">
+			<name x="415" y="-55">WaitingHandover</name>
+		</location>
+		<location id="id19" x="603" y="-25">
+			<name x="593" y="-55">StartingDelivery</name>
+		</location>
+		<location id="id20" x="994" y="-25">
+			<name x="984" y="-55">MonitoringDelivery</name>
+		</location>
+		<location id="id21" x="994" y="306">
+			<name x="985" y="272">AssigningSOSRobot</name>
+		</location>
+		<location id="id22" x="1343" y="-153">
+			<name x="1351" y="-178">ReceivingHelpRequest</name>
+		</location>
+		<location id="id23" x="1640" y="-153">
+			<name x="1504" y="-195">SelectingCoopRobot</name>
+		</location>
+		<location id="id24" x="1640" y="-348">
+			<name x="1555" y="-340">CoordinatedDelivery</name>
+		</location>
+		<location id="id25" x="323" y="-357">
+			<name x="229" y="-331">ReceivingCompletion</name>
+		</location>
+		<location id="id26" x="374" y="306">
+			<name x="289" y="314">Canceling</name>
+		</location>
+		<location id="id27" x="994" y="153">
+			<name x="952" y="119">ReceivingSOS</name>
+		</location>
+		<location id="id28" x="1300" y="153">
+			<name x="1266" y="119">WaitHandoverSOS</name>
+		</location>
+		<location id="id29" x="-561" y="306">
+			<name x="-571" y="272">FailedDelivery</name>
+		</location>
+		<location id="id30" x="986" y="-357">
+		</location>
+		<location id="id31" x="-561" y="-357">
+			<name x="-544" y="-382">reset</name>
+		</location>
+		<location id="id32" x="-170" y="-357">
+		</location>
+		<location id="id33" x="-144" y="306">
+		</location>
+		<init ref="id14" />
+		<transition id="id34">
+			<source ref="id33" />
+			<target ref="id33" />
+			<label kind="guard" x="-195" y="391">a &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="-195" y="408">done_monitores[a]?</label>
+			<label kind="assignment" x="-178" y="399">a++</label>
+			<nail x="-86" y="399" />
+			<nail x="-196" y="399" />
+		</transition>
+		<transition id="id35">
+			<source ref="id33" />
+			<target ref="id29" />
+			<label kind="guard" x="-442" y="306">a == N_ROBOTS</label>
+			<label kind="assignment" x="-442" y="323">a=0</label>
+		</transition>
+		<transition id="id36">
+			<source ref="id26" />
+			<target ref="id33" />
+			<label kind="guard" x="68" y="323">a == N_RECEIVERS</label>
+			<label kind="synchronisation" x="68" y="340">end_timer!</label>
+			<label kind="assignment" x="68" y="357">a=0 , t=0</label>
+		</transition>
+		<transition id="id37">
+			<source ref="id32" />
+			<target ref="id32" />
+			<label kind="guard" x="-194" y="-306">a &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="-194" y="-289">done_monitores[a]?</label>
+			<label kind="assignment" x="-194" y="-272">a++</label>
+			<nail x="-127" y="-272" />
+			<nail x="-212" y="-272" />
+		</transition>
+		<transition id="id38">
+			<source ref="id32" />
+			<target ref="id31" />
+			<label kind="guard" x="-442" y="-348">a == N_ROBOTS</label>
+			<label kind="assignment" x="-433" y="-331">a=0</label>
+		</transition>
+		<transition id="id39">
+			<source ref="id25" />
+			<target ref="id32" />
+			<label kind="guard" x="-8" y="-357">a == N_RECEIVERS</label>
+			<label kind="synchronisation" x="-8" y="-340">end_timer!</label>
+			<label kind="assignment" x="-8" y="-323">a = 0</label>
+		</transition>
+		<transition id="id40">
+			<source ref="id20" />
+			<target ref="id25" />
+			<label kind="synchronisation" x="544" y="-187">delivery_complete?</label>
+			<label kind="assignment" x="544" y="-170">a = 0</label>
+			<nail x="595" y="-212" />
+		</transition>
+		<transition id="id41">
+			<source ref="id15" />
+			<target ref="id16" />
+			<label kind="synchronisation" x="-322" y="-42">init_done?</label>
+			<label kind="assignment" x="-322" y="-25">r = 0,a = 0</label>
+		</transition>
+		<transition id="id42">
+			<source ref="id17" />
+			<target ref="id18" />
+			<label kind="guard" x="154" y="-72">i == N_ROBOTS</label>
+			<label kind="synchronisation" x="204" y="-51">start_timer!</label>
+			<label kind="assignment" x="154" y="-38">i=0</label>
+			<nail x="272" y="-25" />
+			<nail x="314" y="-25" />
+		</transition>
+		<transition id="id43">
+			<source ref="id31" />
+			<target ref="id31" />
+			<label kind="guard" x="-560" y="-450">a &lt; N_MONITOR</label>
+			<label kind="synchronisation" x="-560" y="-433">done_delivery[a]!</label>
+			<label kind="assignment" x="-560" y="-416">a++</label>
+			<nail x="-544" y="-374" />
+			<nail x="-485" y="-416" />
+			<nail x="-578" y="-416" />
+		</transition>
+		<transition id="id44">
+			<source ref="id31" />
+			<target ref="id14" />
+			<label kind="guard" x="-556" y="-225">a == N_MONITOR</label>
+			<label kind="assignment" x="-556" y="-191">init_monitoring(),t=0</label>
+		</transition>
+		<transition id="id45">
+			<source ref="id16" />
+			<target ref="id17" />
+			<label kind="guard" x="-76" y="-42">a == N_ROBOTS</label>
+			<label kind="assignment" x="-76" y="-17">select_best_robot(),
+r = 0,i = 0</label>
+			<nail x="68" y="-25" />
+		</transition>
+		<transition id="id46">
+			<source ref="id30" />
+			<target ref="id25" />
+			<label kind="guard" x="595" y="-357">i == r</label>
+			<nail x="578" y="-357" />
+		</transition>
+		<transition id="id47">
+			<source ref="id24" />
+			<target ref="id30" />
+			<label kind="guard" x="1156" y="-357">i == r</label>
+			<label kind="assignment" x="1156" y="-340">i = 0</label>
+		</transition>
+		<transition id="id48">
+			<source ref="id30" />
+			<target ref="id30" />
+			<label kind="guard" x="935" y="-484">i &lt; r</label>
+			<label kind="synchronisation" x="935" y="-467">coo_delivery_complete?</label>
+			<label kind="assignment" x="935" y="-450">i++, a = 0</label>
+			<nail x="1011" y="-434" />
+			<nail x="926" y="-433" />
+			<nail x="969" y="-382" />
+		</transition>
+		<transition id="id49">
+			<source ref="id23" />
+			<target ref="id24" />
+			<label kind="guard" x="1640" y="-297">i == N_ROBOTS</label>
+			<label kind="assignment" x="1640" y="-280">i = 0</label>
+			<nail x="1640" y="-246" />
+		</transition>
+		<transition id="id50">
+			<source ref="id23" />
+			<target ref="id23" />
+			<label kind="guard" x="1827" y="-229">i == best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="assignment" x="1827" y="-212">i++,response++</label>
+			<nail x="1836" y="-178" />
+			<nail x="1802" y="-229" />
+		</transition>
+		<transition id="id51">
+			<source ref="id23" />
+			<target ref="id23" />
+			<label kind="guard" x="1827" y="-144">i != co_best_robot &amp;&amp; i != best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="1827" y="-127">standby[i]!</label>
+			<label kind="assignment" x="1827" y="-110">i++,response++</label>
+			<nail x="1810" y="-68" />
+			<nail x="1827" y="-153" />
+		</transition>
+		<transition id="id52">
+			<source ref="id23" />
+			<target ref="id23" />
+			<label kind="guard" x="1700" y="-8">i == co_best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="1700" y="8">delivery_assignment[i]!</label>
+			<label kind="assignment" x="1700" y="25">nextRobot(),response++</label>
+			<nail x="1683" y="8" />
+			<nail x="1759" y="-42" />
+		</transition>
+		<transition id="id53">
+			<source ref="id21" />
+			<target ref="id28" />
+			<label kind="guard" x="1300" y="263">i == N_ROBOTS</label>
+			<label kind="synchronisation" x="1300" y="280">exclude[best_robot]!</label>
+			<nail x="1300" y="306" />
+		</transition>
+		<transition id="id54">
+			<source ref="id21" />
+			<target ref="id21" />
+			<label kind="guard" x="1096" y="400">i == best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="assignment" x="1096" y="417">i++,response++</label>
+			<nail x="1130" y="374" />
+			<nail x="1053" y="443" />
+		</transition>
+		<transition id="id55">
+			<source ref="id21" />
+			<target ref="id21" />
+			<label kind="guard" x="620" y="340">i == sos_best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="620" y="357">delivery_assignment[i]!</label>
+			<label kind="assignment" x="620" y="374">nextRobot(),response++,
+bestR[0] =sos_best_robot</label>
+			<nail x="875" y="416" />
+			<nail x="858" y="399" />
+			<nail x="833" y="357" />
+			<nail x="816" y="332" />
+		</transition>
+		<transition id="id56">
+			<source ref="id21" />
+			<target ref="id21" />
+			<label kind="guard" x="603" y="459">i != sos_best_robot &amp;&amp; i != best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="909" y="476">standby[i]!</label>
+			<label kind="assignment" x="909" y="493">i++,response++</label>
+			<nail x="1011" y="400" />
+			<nail x="1020" y="450" />
+			<nail x="909" y="433" />
+		</transition>
+		<transition id="id57">
+			<source ref="id17" />
+			<target ref="id17" />
+			<label kind="guard" x="-8" y="51">i != best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="17" y="68">standby[i]!</label>
+			<label kind="assignment" x="34" y="85">i++</label>
+			<nail x="127" y="51" />
+			<nail x="51" y="51" />
+		</transition>
+		<transition id="id58">
+			<source ref="id17" />
+			<target ref="id17" />
+			<label kind="guard" x="17" y="-161">i == best_robot &amp;&amp; i &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="17" y="-144">delivery_assignment[i]!</label>
+			<label kind="assignment" x="17" y="-127">nextRobot(),recieved_id = best_robot,t = 0</label>
+			<nail x="135" y="-102" />
+			<nail x="76" y="-102" />
+			<nail x="42" y="-102" />
+		</transition>
+		<transition id="id59">
+			<source ref="id27" />
+			<target ref="id27" />
+			<label kind="guard" x="1088" y="136">a == best_robot</label>
+			<label kind="assignment" x="1088" y="153">a++</label>
+			<nail x="1088" y="128" />
+			<nail x="1088" y="170" />
+			<nail x="1088" y="179" />
+		</transition>
+		<transition id="id60">
+			<source ref="id27" />
+			<target ref="id27" />
+			<label kind="guard" x="765" y="119">a &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="663" y="136">sos_recovery_request[a]!</label>
+			<label kind="assignment" x="663" y="153">sos[a] = true, a = a + 1</label>
+			<nail x="884" y="119" />
+			<nail x="884" y="187" />
+		</transition>
+		<transition id="id61">
+			<source ref="id29" />
+			<target ref="id29" />
+			<label kind="guard" x="-569" y="391">a &lt; N_MONITOR</label>
+			<label kind="synchronisation" x="-569" y="408">delivery_failed[a]!</label>
+			<label kind="assignment" x="-569" y="425">a++</label>
+			<nail x="-510" y="391" />
+			<nail x="-561" y="391" />
+		</transition>
+		<transition id="id62">
+			<source ref="id29" />
+			<target ref="id14" />
+			<label kind="guard" x="-561" y="178">a == N_MONITOR</label>
+			<label kind="synchronisation" x="-561" y="161">failured!</label>
+			<label kind="assignment" x="-561" y="144">t=0 , init_monitoring()</label>
+		</transition>
+		<transition id="id63">
+			<source ref="id26" />
+			<target ref="id26" />
+			<label kind="guard" x="332" y="195">a &lt; N_RECEIVERS</label>
+			<label kind="synchronisation" x="332" y="212">no_robot[a]!</label>
+			<label kind="assignment" x="332" y="229">no_R[a] = true, a = a + 1</label>
+			<nail x="408" y="246" />
+			<nail x="340" y="246" />
+		</transition>
+		<transition id="id64">
+			<source ref="id22" />
+			<target ref="id22" />
+			<label kind="guard" x="1292" y="-246">a == best_robot</label>
+			<label kind="assignment" x="1292" y="-255">a++</label>
+			<nail x="1292" y="-229" />
+			<nail x="1360" y="-229" />
+			<nail x="1377" y="-229" />
+			<nail x="1351" y="-170" />
+		</transition>
+		<transition id="id65">
+			<source ref="id22" />
+			<target ref="id22" />
+			<label kind="guard" x="1309" y="-85">a &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="1309" y="-68">broadcast_help[a]!</label>
+			<label kind="assignment" x="1309" y="-51">request_sent[a] = true, a = a + 1</label>
+			<nail x="1300" y="-85" />
+			<nail x="1402" y="-85" />
+		</transition>
+		<transition id="id66">
+			<source ref="id16" />
+			<target ref="id16" />
+			<label kind="guard" x="-246" y="86">a &lt; N_ROBOTS</label>
+			<label kind="synchronisation" x="-237" y="69">request[a]!</label>
+			<label kind="assignment" x="-348" y="103">request_sent[a] = true, a = a + 1</label>
+			<nail x="-237" y="69" />
+			<nail x="-237" y="69" />
+			<nail x="-152" y="69" />
+		</transition>
+		<transition id="id67">
+			<source ref="id25" />
+			<target ref="id25" />
+			<label kind="guard" x="280" y="-476">a &lt; N_RECEIVERS</label>
+			<label kind="synchronisation" x="280" y="-459">delivery_success[a]!</label>
+			<label kind="assignment" x="280" y="-442">doneR[a] = true, a = a + 1</label>
+			<nail x="365" y="-425" />
+			<nail x="289" y="-425" />
+		</transition>
+		<transition id="id68">
+			<source ref="id28" />
+			<target ref="id20" />
+			<label kind="synchronisation" x="1198" y="59">handover_ready?</label>
+			<label kind="assignment" x="1198" y="76">t = 0,i = 0,a = 0</label>
+			<nail x="1190" y="85" />
+		</transition>
+		<transition id="id69">
+			<source ref="id27" />
+			<target ref="id21" />
+			<label kind="guard" x="892" y="204">a == N_ROBOTS</label>
+			<label kind="assignment" x="816" y="221">select_sos_best_robot(),
+r = 0 ,response = 0 ,twait = 0</label>
+		</transition>
+		<transition id="id70">
+			<source ref="id20" />
+			<target ref="id27" />
+			<label kind="synchronisation" x="824" y="42">sos_alert[best_robot]?</label>
+			<label kind="assignment" x="952" y="59">a = 0</label>
+		</transition>
+		<transition id="id71">
+			<source ref="id24" />
+			<target ref="id24" />
+			<label kind="guard" x="1606" y="-467">i &lt; r</label>
+			<label kind="synchronisation" x="1606" y="-484">coop_delivery?</label>
+			<label kind="assignment" x="1606" y="-450">i++</label>
+			<nail x="1649" y="-348" />
+			<nail x="1674" y="-382" />
+			<nail x="1708" y="-425" />
+			<nail x="1581" y="-425" />
+		</transition>
+		<transition id="id72">
+			<source ref="id23" />
+			<target ref="id26" />
+			<label kind="guard" x="1649" y="187">twait &gt; 20 &amp;&amp; response == 0</label>
+			<label kind="assignment" x="1649" y="204">a = 0</label>
+			<nail x="1640" y="544" />
+			<nail x="374" y="552" />
+		</transition>
+		<transition id="id73">
+			<source ref="id14" />
+			<target ref="id15" />
+			<label kind="synchronisation" x="-535" y="-17">create_request?</label>
+			<label kind="assignment" x="-535" y="-8">sender_x = recv_sender_x ,
+sender_y = recv_sender_y ,
+target_x = recv_target_x ,
+target_y = recv_target_y</label>
+			<nail x="-408" y="-25" />
+		</transition>
+		<transition id="id74">
+			<source ref="id18" />
+			<target ref="id19" />
+			<label kind="synchronisation" x="442" y="-17">handover_ready?</label>
+		</transition>
+		<transition id="id75">
+			<source ref="id19" />
+			<target ref="id20" />
+			<label kind="synchronisation" x="629" y="-17">start_delivery[best_robot]!</label>
+			<label kind="assignment" x="629" y="0">i = 0</label>
+		</transition>
+		<transition id="id76">
+			<source ref="id20" />
+			<target ref="id22" />
+			<label kind="synchronisation" x="1139" y="-68">help_request?</label>
+			<label kind="assignment" x="1139" y="-51">a = 0</label>
+		</transition>
+		<transition id="id77">
+			<source ref="id21" />
+			<target ref="id26" />
+			<label kind="guard" x="501" y="306">twait &gt; 20 &amp;&amp; response ==0</label>
+			<label kind="assignment" x="501" y="323">a = 0</label>
+		</transition>
+		<transition id="id78">
+			<source ref="id22" />
+			<target ref="id23" />
+			<label kind="guard" x="1428" y="-153">a == N_ROBOTS</label>
+			<label kind="assignment" x="1428" y="-136">select_co_best_robot(),
+i = 0 ,a = 0 , response = 0 , twait = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>RobotController</name>
+		<parameter>int id </parameter>
+		<declaration>//// Template: RobotController(id)
+// Models the behavior of a single delivery robot:
+// - Receives delivery assignment
+// - Performs delivery while consuming energy
+// - Handles failure (SOS) and can either request or offer help
+// - Supports cooperative delivery (co-delivery with another robot)
+
+clock t;        // Timer for delivery duration
+clock tbattery; // Timer for battery usage
+
+// consume(): decreases battery by 2 units if battery ≥ 2
+// Called periodically to simulate energy usage
+void consume() {
+  if (battery[id] &gt;= 2) {
+    battery[id] -= 2;  //Lack of energy
+    energy_used += 2;  //Increase in total
+    tbattery = 0;      //Reset the timer
+  }
+}
+
+//// Key states:
+// - Idle: Waiting for delivery request
+// - WaitingForAssignment: After request received, waiting for assignment
+// - GoingToSender: Navigating to the sender
+// - Delivering: Performing actual delivery
+// - BatteryFailure: Entered when battery too low during delivery (sends SOS)
+// - HelpMode: Sends help request when delivery fails
+// - CoordinatedDelivery: Robot continues delivery in a joint/cooperative mode
+// - Standby: Passive waiting when not selected or excluded
+// - WaitingForCoopAssignment: Awaiting re-assignment in cooperative mode
+// - CooperativeRole: Assisting another robot in delivery
+// - ReceivedSOS / RecoveryHandover: Robot is selected to continue the delivery
+// - DeliveryComplete: Final state after successful delivery
+// - reset: Resets robot after success/failure
+
+//// Key transitions:
+// Idle → request[id]? → WaitingForAssignment : Robot gets a delivery request and initializes counters.
+
+// WaitingForAssignment → delivery_assignment[id]? → GoingToSender : accepts assignment, resets tbattery, and consumes energy.
+
+// GoingToSender → start_delivery[id]? → Delivering : starts delivery and resets timer t, consumes energy.
+
+// Delivering → delivery_complete! → DeliveryComplete: Sends comlptetion if battery sufficient and time within limit (t ≤ 180, battery &gt; 0).
+
+// Delivering → BatteryFailure:  If battery[id] ≤ 20, sends 'sos_alert[id]!' and enters failure mode.
+
+// BatteryFailure → no_robot[id]? or exclude[id]? → reset :Transitions to reset if no help is found or if robot is excluded from delivering.
+
+// Delivering → HelpMode: if robot triggers 
+
+// Standby → sos_recovery_request[id]? → ReceivedSOS :  Robot in standby is assigned to help with an SOS delivery.
+
+// Standby → broadcast_help[id]? → WaitingForCoopAssignment :  Robot in standby is assigned to help with cooprative delivery.
+
+// HelpMode → → CoordinatedDelivery: If all helpers arrived (coo == j), and battery sufficient, sends 'coop_delivery!' and transitions.
+
+// CooperativeRole → CoordinatedDelivery: Assists a failed robot by sending 'coop_delivery!' and helping in final delivery.
+
+// CoordinatedDelivery → DeliveryComplete : Sends 'coo_delivery_complete!' if delivery is successfully completed cooperatively.
+
+// DeliveryComplete → delivery_success[id]? → reset : Final acknowledgment before returning to Idle.
+
+
+
+
+</declaration>
+		<location id="id79" x="-858" y="0">
+			<name x="-868" y="-30">reset</name>
+		</location>
+		<location id="id80" x="-204" y="0">
+			<name x="-289" y="-34">WaitingForAssignment</name>
+		</location>
+		<location id="id81" x="136" y="0">
+			<name x="85" y="-34">GoingToSender</name>
+		</location>
+		<location id="id82" x="535" y="0">
+			<name x="442" y="-34">Delivering</name>
+		</location>
+		<location id="id83" x="969" y="425">
+			<name x="959" y="395">HelpMode</name>
+		</location>
+		<location id="id84" x="535" y="425">
+			<name x="484" y="391">CoordinatedDelivery</name>
+		</location>
+		<location id="id85" x="1113" y="8">
+			<name x="1071" y="-26">BatteryFailure</name>
+		</location>
+		<location id="id86" x="-204" y="204">
+			<name x="-263" y="204">Standby</name>
+		</location>
+		<location id="id87" x="-204" y="425">
+			<name x="-214" y="395">WaitingForCoopAssignment</name>
+		</location>
+		<location id="id88" x="127" y="425">
+			<name x="59" y="391">CooperativeRole</name>
+		</location>
+		<location id="id89" x="153" y="204">
+			<name x="119" y="170">ReceivedSOS</name>
+		</location>
+		<location id="id90" x="450" y="204">
+			<name x="440" y="170">RecoveryHandover</name>
+		</location>
+		<location id="id91" x="535" y="-161">
+			<name x="484" y="-195">DeliveryComplete</name>
+		</location>
+		<location id="id92" x="-476" y="0">
+			<name x="-486" y="-34">Idle</name>
+		</location>
+		<location id="id93" x="-204" y="-93">
+		</location>
+		<location id="id94" x="-646" y="0">
+		</location>
+		<init ref="id92" />
+		<transition id="id95">
+			<source ref="id94" />
+			<target ref="id92" />
+			<label kind="synchronisation" x="-628" y="-38">done_monitores[id]!</label>
+		</transition>
+		<transition id="id96">
+			<source ref="id79" />
+			<target ref="id94" />
+			<label kind="synchronisation" x="-849" y="-38">complete_monitor[id]!</label>
+			<nail x="-867" y="0" />
+		</transition>
+		<transition id="id97">
+			<source ref="id92" />
+			<target ref="id93" />
+			<label kind="synchronisation" x="-484" y="-110">request[id]?</label>
+			<label kind="assignment" x="-484" y="-85">nR = 0 , k = 0,
+coo = 0 , j = 0</label>
+		</transition>
+		<transition id="id98">
+			<source ref="id93" />
+			<target ref="id80" />
+			<label kind="synchronisation" x="-204" y="-85">start_monitor[id]!</label>
+			<nail x="-204" y="-17" />
+		</transition>
+		<transition id="id99">
+			<source ref="id80" />
+			<target ref="id81" />
+			<label kind="synchronisation" x="-102" y="-42">delivery_assignment[id]?</label>
+			<label kind="assignment" x="-102" y="-25">tbattery = 0 ,
+nR++ , j++,bestR[0] = id,
+consume()</label>
+			<nail x="-8" y="-76" />
+			<nail x="-8" y="-76" />
+		</transition>
+		<transition id="id100">
+			<source ref="id84" />
+			<target ref="id91" />
+			<label kind="guard" x="544" y="195">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold &amp;&amp; k == nR</label>
+			<label kind="synchronisation" x="544" y="212">coo_delivery_complete!</label>
+			<label kind="assignment" x="544" y="229">consume()</label>
+		</transition>
+		<transition id="id101">
+			<source ref="id89" />
+			<target ref="id90" />
+			<label kind="synchronisation" x="238" y="204">delivery_assignment[id]?</label>
+			<label kind="assignment" x="238" y="221">consume(),
+nR++,helpR++</label>
+			<nail x="331" y="204" />
+		</transition>
+		<transition id="id102">
+			<source ref="id82" />
+			<target ref="id85" />
+			<label kind="guard" x="756" y="-17">battery[id] &lt;=threshold</label>
+			<label kind="synchronisation" x="756" y="-34">sos_alert[id]!</label>
+		</transition>
+		<transition id="id103">
+			<source ref="id81" />
+			<target ref="id82" />
+			<label kind="guard" x="229" y="-59">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold</label>
+			<label kind="synchronisation" x="229" y="-42">start_delivery[id]?</label>
+			<label kind="assignment" x="229" y="-25">consume(),helpR = 0,t = 0</label>
+		</transition>
+		<transition id="id104">
+			<source ref="id89" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="153" y="314">no_robot[id]?</label>
+			<label kind="assignment" x="-475" y="569">t=0</label>
+			<nail x="153" y="569" />
+			<nail x="-493" y="569" />
+			<nail x="-501" y="34" />
+		</transition>
+		<transition id="id105">
+			<source ref="id85" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="1113" y="272">no_robot[id]?</label>
+			<label kind="assignment" x="-483" y="650">t=0</label>
+			<nail x="1113" y="646" />
+			<nail x="-501" y="654" />
+		</transition>
+		<transition id="id106">
+			<source ref="id82" />
+			<target ref="id83" />
+			<label kind="guard" x="969" y="178">bestR[0] == id</label>
+			<label kind="synchronisation" x="969" y="195">help_request!</label>
+			<label kind="assignment" x="969" y="212">consume()</label>
+			<nail x="867" y="119" />
+			<nail x="969" y="153" />
+		</transition>
+		<transition id="id107">
+			<source ref="id82" />
+			<target ref="id91" />
+			<label kind="guard" x="544" y="-102">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold &amp;&amp; t &lt;= 180</label>
+			<label kind="synchronisation" x="544" y="-85">delivery_complete!</label>
+			<label kind="assignment" x="544" y="-68">consume()</label>
+		</transition>
+		<transition id="id108">
+			<source ref="id91" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="-42" y="-187">delivery_success[id]?</label>
+			<label kind="assignment" x="-483" y="-161">t=0</label>
+			<nail x="-501" y="-161" />
+		</transition>
+		<transition id="id109">
+			<source ref="id86" />
+			<target ref="id87" />
+			<label kind="synchronisation" x="-153" y="306">broadcast_help[id]?</label>
+			<label kind="assignment" x="-153" y="323">consume()</label>
+			<nail x="-161" y="314" />
+		</transition>
+		<transition id="id110">
+			<source ref="id87" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="-382" y="466">no_robot[id]?</label>
+			<label kind="assignment" x="-475" y="484">t=0</label>
+			<nail x="-204" y="484" />
+			<nail x="-493" y="484" />
+		</transition>
+		<transition id="id111">
+			<source ref="id83" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="314" y="595">no_robot[id]?</label>
+			<label kind="assignment" x="-475" y="590">t=0</label>
+			<nail x="969" y="586" />
+			<nail x="-493" y="595" />
+		</transition>
+		<transition id="id112">
+			<source ref="id85" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="1113" y="-119">exclude[id]?</label>
+			<label kind="assignment" x="-483" y="-212">t=0</label>
+			<nail x="1113" y="-212" />
+			<nail x="-501" y="-212" />
+		</transition>
+		<transition id="id113">
+			<source ref="id89" />
+			<target ref="id86" />
+			<label kind="synchronisation" x="-51" y="246">standby[id]?</label>
+			<nail x="-8" y="246" />
+		</transition>
+		<transition id="id114">
+			<source ref="id90" />
+			<target ref="id82" />
+			<label kind="guard" x="229" y="59">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold</label>
+			<label kind="synchronisation" x="365" y="76">handover_ready!</label>
+			<label kind="assignment" x="408" y="93">consume()</label>
+		</transition>
+		<transition id="id115">
+			<source ref="id86" />
+			<target ref="id89" />
+			<label kind="guard" x="-136" y="127">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold</label>
+			<label kind="synchronisation" x="-136" y="144">sos_recovery_request[id]?</label>
+			<label kind="assignment" x="-136" y="161">consume()</label>
+		</transition>
+		<transition id="id116">
+			<source ref="id86" />
+			<target ref="id79" />
+			<label kind="synchronisation" x="-391" y="178">delivery_success[id]?</label>
+			<nail x="-459" y="204" />
+		</transition>
+		<transition id="id117">
+			<source ref="id87" />
+			<target ref="id86" />
+			<label kind="synchronisation" x="-314" y="306">standby[id]?</label>
+			<label kind="assignment" x="-289" y="323">consume()</label>
+			<nail x="-204" y="306" />
+		</transition>
+		<transition id="id118">
+			<source ref="id80" />
+			<target ref="id86" />
+			<label kind="guard" x="-476" y="76">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold</label>
+			<label kind="synchronisation" x="-314" y="93">standby[id]?</label>
+			<label kind="assignment" x="-297" y="110">consume()</label>
+		</transition>
+		<transition id="id119">
+			<source ref="id83" />
+			<target ref="id84" />
+			<label kind="guard" x="578" y="433">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold  &amp;&amp; coo == j</label>
+			<label kind="synchronisation" x="578" y="450">coop_delivery!</label>
+			<label kind="assignment" x="578" y="467">consume(),helpR++,k++</label>
+		</transition>
+		<transition id="id120">
+			<source ref="id87" />
+			<target ref="id88" />
+			<label kind="synchronisation" x="-127" y="425">delivery_assignment[id]?</label>
+			<label kind="assignment" x="-127" y="442">nR++,coo++,
+consume()</label>
+		</transition>
+		<transition id="id121">
+			<source ref="id88" />
+			<target ref="id84" />
+			<label kind="guard" x="221" y="425">tbattery &gt;= 10 &amp;&amp; battery[id] &gt; threshold</label>
+			<label kind="synchronisation" x="221" y="442">coop_delivery!</label>
+			<label kind="assignment" x="221" y="459">consume(), k++</label>
+		</transition>
+	</template>
+	<template>
+		<name>Init</name>
+		<declaration>int i = 0;</declaration>
+		<location id="id122" x="-340" y="-8">
+			<name x="-357" y="8">start</name>
+		</location>
+		<location id="id123" x="-34" y="-8">
+			<name x="-51" y="8">done</name>
+		</location>
+		<init ref="id122" />
+		<transition id="id124">
+			<source ref="id123" />
+			<target ref="id122" />
+			<label kind="synchronisation" x="-263" y="25">delivery_failed[I]?</label>
+			<label kind="assignment" x="-177" y="13">i = 0, energy_used = 0</label>
+			<nail x="-195" y="34" />
+			<nail x="-195" y="34" />
+		</transition>
+		<transition id="id125">
+			<source ref="id123" />
+			<target ref="id122" />
+			<label kind="synchronisation" x="-255" y="102">done_delivery[I]?</label>
+			<label kind="assignment" x="-221" y="119">i = 0, energy_used = 0</label>
+			<nail x="-204" y="110" />
+		</transition>
+		<transition id="id126">
+			<source ref="id122" />
+			<target ref="id122" />
+			<label kind="guard" x="-391" y="-136">i &lt; N_ROBOTS</label>
+			<label kind="assignment" x="-391" y="-212">battery[i] = 40 + next_random() % 21, 
+pos_x[i] = next_random() % 10,       
+pos_y[i] = next_random() % 10, 
+i = i + 1</label>
+			<nail x="-297" y="-119" />
+			<nail x="-391" y="-119" />
+		</transition>
+		<transition id="id127">
+			<source ref="id122" />
+			<target ref="id123" />
+			<label kind="guard" x="-255" y="-42">i == N_ROBOTS</label>
+			<label kind="synchronisation" x="-238" y="-25">init_done!</label>
+		</transition>
+	</template>
+	<template>
+		<name>DeliveryTimer</name>
+		<declaration>//// Template: DeliveryTimer
+// Measures the time taken for a delivery operation.
+// Starts timing when delivery begins and stops when it finishes
+// either by success (done_delivery) or failure (failured).
+
+clock dtime; // Clock that tracks delivery duration
+
+//// Key states:
+// - Idle: Waiting to start timing.
+// - Timing: Actively measuring delivery duration.
+// - Done: Timing stopped after delivery ended.
+
+//// Key transitions:
+// Idle → start_timer? → Timing: Activated when a delivery begins. Clock dtime is reset to 0.
+
+// Timing → end_timer? → Done: Stops the clock when delivery ends (success or failure).
+
+// Done → failured? → Idle: Resets timer after failure notification (e.g., no robots helped).
+
+// Done → done_delivery[1]? → Idle: Resets timer after successful delivery is confirmed.
+
+</declaration>
+		<location id="id128" x="-595" y="-25">
+			<name x="-605" y="-59">Idle</name>
+		</location>
+		<location id="id129" x="-212" y="-25">
+			<name x="-222" y="-59">Timing</name>
+		</location>
+		<location id="id130" x="144" y="-25">
+			<name x="134" y="-59">Done</name>
+		</location>
+		<init ref="id128" />
+		<transition id="id131">
+			<source ref="id130" />
+			<target ref="id128" />
+			<label kind="synchronisation" x="-238" y="127">failured?</label>
+			<label kind="assignment" x="-186" y="51">dtime = 0</label>
+			<nail x="-204" y="127" />
+			<nail x="-204" y="127" />
+		</transition>
+		<transition id="id132">
+			<source ref="id130" />
+			<target ref="id128" />
+			<label kind="synchronisation" x="-280" y="59">done_delivery[N_ROBOTS]?</label>
+			<label kind="assignment" x="-238" y="144">dtime = 0</label>
+			<nail x="-204" y="68" />
+		</transition>
+		<transition id="id133">
+			<source ref="id129" />
+			<target ref="id130" />
+			<label kind="synchronisation" x="-119" y="-42">end_timer?</label>
+		</transition>
+		<transition id="id134">
+			<source ref="id128" />
+			<target ref="id129" />
+			<label kind="synchronisation" x="-442" y="-42">start_timer?</label>
+			<label kind="assignment" x="-416" y="-25">dtime = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>EnergyMonitor</name>
+		<parameter>int id</parameter>
+		<declaration>//// Template: EnergyMonitor(id)
+// Monitors and logs energy consumption of robot[id] during its operation.
+// Starts recording when robot moves from Idle and ends when delivery is done.
+
+//// Key states:
+// - Idle: Waiting to start.
+// - Monitoring: Robot is active, energy is being consumed.
+// - Done: Monitoring is complete.
+
+//// Key transitions:
+// Idle → start_monitor[id]? → Monitoring:
+//   Begins monitoring when the robot is assigned a delivery (triggered by MobileApp).
+
+// Monitoring → complete_monitor[id]? → Done:
+//   Stops monitoring when delivery is completed and robot resets.
+
+</declaration>
+		<location id="id135" x="-1275" y="-306">
+			<name x="-1285" y="-340">Idle</name>
+		</location>
+		<location id="id136" x="-782" y="-306">
+			<name x="-792" y="-340">monitoring</name>
+		</location>
+		<location id="id137" x="-323" y="-306">
+			<name x="-333" y="-340">done</name>
+		</location>
+		<init ref="id135" />
+		<transition id="id138">
+			<source ref="id137" />
+			<target ref="id135" />
+			<label kind="synchronisation" x="-841" y="-518">done_delivery[id]?</label>
+			<nail x="-782" y="-493" />
+		</transition>
+		<transition id="id139">
+			<source ref="id137" />
+			<target ref="id135" />
+			<label kind="synchronisation" x="-858" y="-127">delivery_failed[id]?</label>
+			<nail x="-782" y="-127" />
+		</transition>
+		<transition id="id140">
+			<source ref="id136" />
+			<target ref="id137" />
+			<label kind="guard" x="-680" y="-340">battery_end[id] == -1</label>
+			<label kind="synchronisation" x="-680" y="-323">complete_monitor[id]?</label>
+			<label kind="assignment" x="-680" y="-297">battery_end[id] = battery[id],
+battery_used[id] = energy_used</label>
+		</transition>
+		<transition id="id141">
+			<source ref="id135" />
+			<target ref="id136" />
+			<label kind="guard" x="-1181" y="-340">battery_start[id] == -1 &amp;&amp; battery[id] &gt; 0</label>
+			<label kind="synchronisation" x="-1181" y="-323">start_monitor[id]?</label>
+			<label kind="assignment" x="-1181" y="-306">battery_start[id] = battery[id]</label>
+		</transition>
+	</template>
+	<template>
+		<name>SuccessRateMonitor</name>
+		<declaration>//// Template: SuccessRateMonitor
+// Monitors and counts successful and failed delivery attempts in the system.
+// Listens continuously to outcome messages from MobileApp.
+
+//// Key state:
+// - Idle: The monitor stays in this state and reacts to outcomes.
+
+// Key transitions:
+// Idle → Idle [delivery_success[N_MONITOR]?]:
+//   Increments `success` counter when a delivery is reported successful.
+
+// Idle → Idle [no_robot[N_MONITOR]?]:
+//   Increments `fail` counter when no robot could perform the delivery.
+
+</declaration>
+		<location id="id142" x="-212" y="-8">
+			<name x="-229" y="17">Idle</name>
+		</location>
+		<init ref="id142" />
+		<transition id="id143">
+			<source ref="id142" />
+			<target ref="id142" />
+			<label kind="synchronisation" x="-331" y="-238">delivery_success[I]?</label>
+			<label kind="assignment" x="-331" y="-221">success = 1</label>
+			<nail x="-103" y="-200" />
+			<nail x="-341" y="-200" />
+		</transition>
+		<transition id="id144">
+			<source ref="id142" />
+			<target ref="id142" />
+			<label kind="synchronisation" x="-289" y="-170">no_robot[I]?</label>
+			<label kind="assignment" x="-272" y="-144">fail = 1</label>
+			<nail x="-213" y="-25" />
+			<nail x="-170" y="-144" />
+			<nail x="-281" y="-144" />
+		</transition>
+	</template>
+	<system>clientInterface = ClientInterface();
+deliveryCoordinator = DeliveryCoordinator();
+R0 = RobotController(0);
+R1 = RobotController(1);
+R2 = RobotController(2);
+iinit = Init();
+deliveryTimer = DeliveryTimer();
+energymonitor0 = EnergyMonitor(0);
+energymonitor1 = EnergyMonitor(1);
+energymonitor2 = EnergyMonitor(2);
+successMonitor = SuccessRateMonitor();
+//R[i:int[0,N_ROBOTS-1]] = RobotController(i);
+//E[i:int[0,N_ROBOTS-1]] = EnergyMonitor(i);
+//communicationDelayMonitor = CommunicationDelayMonitor();
+system clientInterface,iinit, deliveryCoordinator, deliveryTimer,R0,R1,R2,energymonitor0,energymonitor1,energymonitor2 ,successMonitor;
+
+
+</system>
+	<queries><query><formula>E&lt;&gt; R0.DeliveryComplete or R1.DeliveryComplete or R2.DeliveryComplete</formula><comment>C01: Some completion is possible</comment></query><query><formula>E&lt;&gt; R0.BatteryFailure or R1.BatteryFailure or R2.BatteryFailure</formula><comment>C02: SOS antecedent coverage</comment></query><query><formula>E&lt;&gt; R0.HelpMode or R1.HelpMode or R2.HelpMode</formula><comment>C03: HELP antecedent coverage</comment></query><query><formula>E&lt;&gt; R0.RecoveryHandover or R1.RecoveryHandover or R2.RecoveryHandover</formula><comment>C04: Recovery rendezvous coverage</comment></query><query><formula>E&lt;&gt; R0.CoordinatedDelivery or R1.CoordinatedDelivery or R2.CoordinatedDelivery</formula><comment>C05: Cooperative delivery coverage</comment></query><query><formula>E&lt;&gt; deliveryCoordinator.FailedDelivery</formula><comment>C06: Explicit failure coverage</comment></query><query><formula>E&lt;&gt; success + fail &gt; 0</formula><comment>C07: A counted terminal outcome is possible</comment></query><query><formula>A[] not deadlock</formula><comment>S01: Operational deadlock check</comment></query><query><formula>A[] forall (r:int[0,N_ROBOTS-1]) battery[r] &gt;= 0</formula><comment>S02: Battery nonnegativity in abstract units</comment></query><query><formula>A[] deliveryCoordinator.AssigningRobot imply best_robot &gt;= 0 and best_robot &lt; N_ROBOTS</formula><comment>S03: Valid primary index during assignment</comment></query><query><formula>R0.BatteryFailure --&gt; R0.reset</formula><comment>L01: Robot 0 eventually exits SOS via reset; does not prove package delivery</comment></query><query><formula>R1.BatteryFailure --&gt; R1.reset</formula><comment>L02: Robot 1 eventually exits SOS via reset</comment></query><query><formula>R2.BatteryFailure --&gt; R2.reset</formula><comment>L03: Robot 2 eventually exits SOS via reset</comment></query></queries></nta>

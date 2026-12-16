@@ -1,0 +1,973 @@
+config_id,stage,scenario,policy,N,DELAY_MAX,RECOVERY_DEADLINE,requirement,formula,verdict,value,seconds,exit_code,model_sha256
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,C7,E<> mission_success,NOT_SATISFIED,,0.10,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,C8,E<> mission_failed,SATISFIED,,0.26,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.20,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.21,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.19,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.16,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.17,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.13,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B0,C,S1,B0,2,1,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.15,0,94246240beb08f21c749556e58f14a783e967a79ced2d97ec4dfc703579ea377
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,C7,E<> mission_success,SATISFIED,,0.16,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.15,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,C5,E<> transfer_seen,SATISFIED,,0.12,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.15,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.14,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,G1,accepted --> mission_success,SATISFIED,,0.17,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.21,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_B1,C,S1,B1,2,1,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.19,0,fea370ebe53b81306bc70fd04ed4efdd6845dd879868318f82c4915ce8a0001e
+SW_N2_d1_R20_P,C,S1,P,2,1,20,C7,E<> mission_success,SATISFIED,,0.18,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.20,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,C5,E<> transfer_seen,SATISFIED,,0.17,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.18,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.24,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.19,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,G1,accepted --> mission_success,SATISFIED,,0.17,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.16,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R20_P,C,S1,P,2,1,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.32,0,6ebce7781813b416010cf5514e3069ed6bfaf88ef208752ff58847285f14d854
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,C7,E<> mission_success,NOT_SATISFIED,,0.17,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,C8,E<> mission_failed,SATISFIED,,0.17,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.17,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.18,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.20,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.18,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.19,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.19,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B0,C,S1,B0,2,1,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.19,0,a7c2e41cca6265cca7aa6311223b14ac02cd7ec51cfbb8987e0abd46c517b927
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,C7,E<> mission_success,SATISFIED,,0.18,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.19,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,C5,E<> transfer_seen,SATISFIED,,0.18,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.18,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.16,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.16,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,G1,accepted --> mission_success,SATISFIED,,0.18,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.19,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_B1,C,S1,B1,2,1,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.14,0,26b2e3cedf6d8985006885d439870690268e7a9f62433aae8ebf898f14260d05
+SW_N2_d1_R40_P,C,S1,P,2,1,40,C7,E<> mission_success,SATISFIED,,0.16,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.17,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,C5,E<> transfer_seen,SATISFIED,,0.15,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.17,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.18,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.14,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,G1,accepted --> mission_success,SATISFIED,,0.16,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.14,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R40_P,C,S1,P,2,1,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.14,0,0b2394fbe5de7c534ca900f0607a603fafb68f2eaac49ff536539b3c26040ae3
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,C8,E<> mission_failed,SATISFIED,,0.24,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.16,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.26,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.19,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.13,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B0,C,S1,B0,2,1,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.13,0,abab10da532efdb509e933dc336f3dea36f6d714cff04823c15550b06adaacb1
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,C7,E<> mission_success,SATISFIED,,0.12,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.15,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.11,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_B1,C,S1,B1,2,1,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,f4cf63a4287be89703667d198ae657fac686a9a66f1b612d79aaeb5133f18d6d
+SW_N2_d1_R80_P,C,S1,P,2,1,80,C7,E<> mission_success,SATISFIED,,0.13,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.14,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,G1,accepted --> mission_success,SATISFIED,,0.13,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.13,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d1_R80_P,C,S1,P,2,1,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.22,0,4728d9e28b5f18fa2400fd02b9d6c38ce6c566df807e7b7b3bd67edaa05ac055
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,C7,E<> mission_success,NOT_SATISFIED,,0.15,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,C8,E<> mission_failed,SATISFIED,,0.19,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.27,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.14,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.15,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.17,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B0,C,S1,B0,2,5,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.17,0,832f1479b21d001829d92276439bbffd06a9eaa40c24d8e2b4c62dedaa6f5a30
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,C7,E<> mission_success,SATISFIED,,0.17,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,C5,E<> transfer_seen,SATISFIED,,0.11,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.14,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.18,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_B1,C,S1,B1,2,5,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,f4767586036653b5c9aefa6c09ea12e1bee05ff523334d6b0d21a8bedd513e7b
+SW_N2_d5_R20_P,C,S1,P,2,5,20,C7,E<> mission_success,SATISFIED,,0.12,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,C5,E<> transfer_seen,SATISFIED,,0.13,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.15,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.15,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,G1,accepted --> mission_success,SATISFIED,,0.16,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.42,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R20_P,C,S1,P,2,5,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.19,0,74d6727502616902f90566839c652a0e0b6418921e4252ac6ed5dbde36dbb041
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,C7,E<> mission_success,NOT_SATISFIED,,0.16,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,C8,E<> mission_failed,SATISFIED,,0.14,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.15,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.13,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B0,C,S1,B0,2,5,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,e93d599448ba47364d642778f4de1b42ceb01dae723d166375e5aaefee667814
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,C7,E<> mission_success,SATISFIED,,0.14,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,C5,E<> transfer_seen,SATISFIED,,0.11,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.16,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.15,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,G1,accepted --> mission_success,SATISFIED,,0.15,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.12,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_B1,C,S1,B1,2,5,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.13,0,023b0a3932033c5484b7c07f83ceea380941ac528ed4c1830ba8a58af19f590f
+SW_N2_d5_R40_P,C,S1,P,2,5,40,C7,E<> mission_success,SATISFIED,,0.16,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,C5,E<> transfer_seen,SATISFIED,,0.20,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.16,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.16,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.13,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R40_P,C,S1,P,2,5,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.14,0,231d9f3368468eaa75ec5c96e361bfc1cbf9634b4ca08721d6161bbaa98d5d52
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,C7,E<> mission_success,NOT_SATISFIED,,0.15,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,C8,E<> mission_failed,SATISFIED,,0.14,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.16,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.17,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.13,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B0,C,S1,B0,2,5,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.15,0,3b84c684fe2b09b8366919c4281189389c4993e61be963bb1cac27b90e55b69c
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,C7,E<> mission_success,SATISFIED,,0.13,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.18,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,C5,E<> transfer_seen,SATISFIED,,0.19,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.11,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_B1,C,S1,B1,2,5,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.17,0,f42db1da65b2d102987097422a016b408c05b0ed8efa8a5d97e3d91e662910b9
+SW_N2_d5_R80_P,C,S1,P,2,5,80,C7,E<> mission_success,SATISFIED,,0.19,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.15,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,C5,E<> transfer_seen,SATISFIED,,0.19,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.17,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.18,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.16,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,G1,accepted --> mission_success,SATISFIED,,0.13,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.12,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d5_R80_P,C,S1,P,2,5,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,de6f0904d7f3d6cd0d073c48373611d33a7a44411e11110e36be993429844b56
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,C7,E<> mission_success,NOT_SATISFIED,,0.16,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,C8,E<> mission_failed,SATISFIED,,0.19,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.14,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.16,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.17,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.17,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.13,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.10,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B0,C,S1,B0,2,10,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,8232f5e6a108c06c4b376d168d4606e620b8b4e6029ee2ea1a295ffebee4d6a5
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,C7,E<> mission_success,SATISFIED,,0.13,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,C5,E<> transfer_seen,SATISFIED,,0.10,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.22,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,G1,accepted --> mission_success,SATISFIED,,0.11,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.10,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_B1,C,S1,B1,2,10,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.13,0,4346e4867e3573de0381c54ef4e4c35e85577b82a44cb55278f6a8f8bd7cea85
+SW_N2_d10_R20_P,C,S1,P,2,10,20,C7,E<> mission_success,SATISFIED,,0.17,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,C5,E<> transfer_seen,SATISFIED,,0.14,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.14,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.12,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R20_P,C,S1,P,2,10,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.14,0,bcc1a403cdef4a0b26f1d4e9b5d29bdb8f4cfb33001b7707969e66d1636dd85a
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,C7,E<> mission_success,NOT_SATISFIED,,0.20,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,C8,E<> mission_failed,SATISFIED,,0.13,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.14,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.12,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.13,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B0,C,S1,B0,2,10,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,d9347496f1289ba9eca85dc945bda818d8094b5fbbe38fd348e99b3493ad2e13
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,C7,E<> mission_success,SATISFIED,,0.13,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.18,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,C5,E<> transfer_seen,SATISFIED,,0.15,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.11,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,G1,accepted --> mission_success,SATISFIED,,0.12,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.13,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_B1,C,S1,B1,2,10,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.14,0,875306dd94551d6e936a7a6a9ab59af93684ac1c6204a5f47eaceab5bd327d2e
+SW_N2_d10_R40_P,C,S1,P,2,10,40,C7,E<> mission_success,SATISFIED,,0.15,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,C5,E<> transfer_seen,SATISFIED,,0.12,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.13,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,G1,accepted --> mission_success,SATISFIED,,0.12,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.11,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R40_P,C,S1,P,2,10,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.13,0,d813ec06ba040462e950393117b13a0aedc23ad625febfc6283ef99cd807a627
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,C7,E<> mission_success,NOT_SATISFIED,,0.14,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,C8,E<> mission_failed,SATISFIED,,0.13,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.10,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.16,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B0,C,S1,B0,2,10,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.15,0,98cbe14616b312488af739e20f98fe104bb913ba2496f01b2d95b8e84028110a
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,C7,E<> mission_success,SATISFIED,,0.12,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.09,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_B1,C,S1,B1,2,10,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.09,0,7eae0a8548a380a155de6577c4dd6caf75c6aa097c1867e77c24afdb95632dcc
+SW_N2_d10_R80_P,C,S1,P,2,10,80,C7,E<> mission_success,SATISFIED,,0.09,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,C5,E<> transfer_seen,SATISFIED,,0.10,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,G1,accepted --> mission_success,SATISFIED,,0.13,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.14,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N2_d10_R80_P,C,S1,P,2,10,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.13,0,e10ef00d58816afc687406799eff94381132cc224387876b0bef6a17a83a547d
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,C7,E<> mission_success,NOT_SATISFIED,,0.20,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,C8,E<> mission_failed,SATISFIED,,0.20,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.19,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.16,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.25,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.22,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.31,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.20,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B0,C,S1,B0,3,1,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.17,0,8a8be97c15571ec7c43ee0ea4c3819002f4eda4ec31550d21f0323562c0758a1
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,C7,E<> mission_success,SATISFIED,,0.18,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.16,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,C5,E<> transfer_seen,SATISFIED,,0.14,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.15,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,G1,accepted --> mission_success,SATISFIED,,0.14,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.10,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_B1,C,S1,B1,3,1,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.10,0,409738a05ce9b44301a3fa145b86e3d350b4186862eee213eb443ac5431d9386
+SW_N3_d1_R20_P,C,S1,P,3,1,20,C7,E<> mission_success,SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,C5,E<> transfer_seen,SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,G1,accepted --> mission_success,SATISFIED,,0.09,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.10,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R20_P,C,S1,P,3,1,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.10,0,a3160da4ab5670cb3cf121db4175199b0899ea8fac33168d299f05de51b18761
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,C8,E<> mission_failed,SATISFIED,,0.15,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.16,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.09,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.09,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B0,C,S1,B0,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.14,0,88397246b6f168c3119a85f3aaed698fa6d4e017f6638851992ad7504f606087
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,C7,E<> mission_success,SATISFIED,,0.16,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,C5,E<> transfer_seen,SATISFIED,,0.12,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.14,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.14,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.12,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_B1,C,S1,B1,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.11,0,a39b23021dca9910f0833e4739d85a2241b5f111cb8dae3b8905c4bdcbf9174a
+SW_N3_d1_R40_P,C,S1,P,3,1,40,C7,E<> mission_success,SATISFIED,,0.16,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,C5,E<> transfer_seen,SATISFIED,,0.10,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,G1,accepted --> mission_success,SATISFIED,,0.11,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.10,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R40_P,C,S1,P,3,1,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.09,0,9d5477cd99a64fd2acb2abd4a9487081881cc1266e0e32846733f9007a0f97be
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,C8,E<> mission_failed,SATISFIED,,0.14,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.12,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.14,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.13,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B0,C,S1,B0,3,1,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.16,0,5133a1c017a689905c259507f4171fe1db5bc96414125c3ca4feb54e4ad64787
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,C7,E<> mission_success,SATISFIED,,0.13,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.14,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,C5,E<> transfer_seen,SATISFIED,,0.22,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.12,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_B1,C,S1,B1,3,1,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,9b0871fa77e019ef3ff57b75205519f1c883b36dd71c0ba1b7401eff7b921160
+SW_N3_d1_R80_P,C,S1,P,3,1,80,C7,E<> mission_success,SATISFIED,,0.19,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,C5,E<> transfer_seen,SATISFIED,,0.11,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,G1,accepted --> mission_success,SATISFIED,,0.09,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.10,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d1_R80_P,C,S1,P,3,1,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.13,0,16098008b020a67dd5a387dbc2ada7f8e049ceb8b10a34fdfdff6d6dcf4e591c
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,C8,E<> mission_failed,SATISFIED,,0.15,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.13,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.19,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.24,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B0,C,S1,B0,3,5,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.19,0,1e14d9885389ee3599e48c863d6b125e129a507cd3d057f3eac2cbb794d54cdf
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,C7,E<> mission_success,SATISFIED,,0.18,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.20,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,C5,E<> transfer_seen,SATISFIED,,0.13,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.16,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,G1,accepted --> mission_success,SATISFIED,,0.14,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.15,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_B1,C,S1,B1,3,5,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.14,0,a7b073d75e032d1dd4ef43c546a26e7fa433dd5974a108763b661404104820ea
+SW_N3_d5_R20_P,C,S1,P,3,5,20,C7,E<> mission_success,SATISFIED,,0.13,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,C5,E<> transfer_seen,SATISFIED,,0.11,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.12,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,G1,accepted --> mission_success,SATISFIED,,0.10,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.11,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R20_P,C,S1,P,3,5,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.15,0,034f9cd5b632b04c51660236d97f51e172abdc751f1b4fc9133d896413fcb4ed
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,C7,E<> mission_success,NOT_SATISFIED,,0.13,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,C8,E<> mission_failed,SATISFIED,,0.11,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.11,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B0,C,S1,B0,3,5,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.12,0,47a91f1be8dd0f0bb77d1b931dab92a1e5b87922aa9b9f8026e34c8368500bfd
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,C7,E<> mission_success,SATISFIED,,0.26,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,C5,E<> transfer_seen,SATISFIED,,0.10,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,G1,accepted --> mission_success,SATISFIED,,0.10,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.10,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_B1,C,S1,B1,3,5,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.10,0,fd7db64a5e9892e45315a05770436dccd32eedb3af7c4ea5ca2947a960de280e
+SW_N3_d5_R40_P,C,S1,P,3,5,40,C7,E<> mission_success,SATISFIED,,0.15,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,C5,E<> transfer_seen,SATISFIED,,0.10,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.10,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R40_P,C,S1,P,3,5,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.10,0,14ec601316e4932fcd715ae69f6c34ff1fd21811b8feb5860da37ac6efaf72c4
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,C8,E<> mission_failed,SATISFIED,,0.10,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.15,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B0,C,S1,B0,3,5,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.12,0,1f811f4f9814ef60bca79e691b5c3e9411a5226d70f6c5c1a75d6641d1d63cad
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,C7,E<> mission_success,SATISFIED,,0.11,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.10,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_B1,C,S1,B1,3,5,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.10,0,d1c573225e0689b76776ca3690c1721bd8341db01314f2850a4c40fdb774362a
+SW_N3_d5_R80_P,C,S1,P,3,5,80,C7,E<> mission_success,SATISFIED,,0.10,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,C5,E<> transfer_seen,SATISFIED,,0.10,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.11,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d5_R80_P,C,S1,P,3,5,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.12,0,78378df6fc6026771d5aa5984e63dcb453fa8fe339cc90dbdf490ed2e05d7482
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,C8,E<> mission_failed,SATISFIED,,0.10,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.20,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.16,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B0,C,S1,B0,3,10,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.15,0,317d3ba434b6b25d4424a264f4f0d98740d9bc2a49766fa26fda8196225b2df3
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,C7,E<> mission_success,SATISFIED,,0.11,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,C5,E<> transfer_seen,SATISFIED,,0.12,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.13,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,G1,accepted --> mission_success,SATISFIED,,0.11,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.10,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_B1,C,S1,B1,3,10,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,9e58bdadd3bee937493eeb262676434d7e312b3882efa978f10ed524aadb0400
+SW_N3_d10_R20_P,C,S1,P,3,10,20,C7,E<> mission_success,SATISFIED,,0.10,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,C5,E<> transfer_seen,SATISFIED,,0.09,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.09,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,G1,accepted --> mission_success,SATISFIED,,0.11,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.20,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R20_P,C,S1,P,3,10,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.12,0,9a242a275dfea0b3d018a7caaedabcae2743380e2bc23535ff272d14bd92459b
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,C8,E<> mission_failed,SATISFIED,,0.10,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B0,C,S1,B0,3,10,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.13,0,5aa853b9d95b3c7d36d8cac5b4d246b289558751aa0854093f39a00070827c5c
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,C7,E<> mission_success,SATISFIED,,0.10,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,C5,E<> transfer_seen,SATISFIED,,0.11,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.15,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.11,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,G1,accepted --> mission_success,SATISFIED,,0.12,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.14,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_B1,C,S1,B1,3,10,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.15,0,5008d9b7dc1eaec5aa8842fba2dbf009f6215dbbb275b88c049bacd6d84f7e46
+SW_N3_d10_R40_P,C,S1,P,3,10,40,C7,E<> mission_success,SATISFIED,,0.10,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,C5,E<> transfer_seen,SATISFIED,,0.10,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.20,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.10,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,G1,accepted --> mission_success,SATISFIED,,0.09,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.09,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R40_P,C,S1,P,3,10,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.12,0,538e0bc8a1d3f048a35683d6351ced9ebe7b78ae06ce42edd98daa97b4c9cb44
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,C7,E<> mission_success,NOT_SATISFIED,,0.14,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,C8,E<> mission_failed,SATISFIED,,0.10,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.13,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B0,C,S1,B0,3,10,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.12,0,c8c60fe42de93a68158ac4e0c5179ce176c4348ba0b76ddb03295a19f728ad2b
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,C7,E<> mission_success,SATISFIED,,0.11,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,G1,accepted --> mission_success,SATISFIED,,0.12,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.16,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_B1,C,S1,B1,3,10,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.11,0,6ce9e7a3a40917d01fed9c50612568e1ecf0029b92ff24706f1dcecfec28df98
+SW_N3_d10_R80_P,C,S1,P,3,10,80,C7,E<> mission_success,SATISFIED,,0.10,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,C5,E<> transfer_seen,SATISFIED,,0.11,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.10,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N3_d10_R80_P,C,S1,P,3,10,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.09,0,3bfd19460a36c94442eb264dba510364002eabfb0f093ebb23f90928ce03f83d
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,C8,E<> mission_failed,SATISFIED,,0.10,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.15,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.10,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.09,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B0,C,S1,B0,4,1,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.10,0,ff6ab4000061980b68fafd6df2fb105dc59601eb3a710ffd7acac80ee4794cc5
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,C7,E<> mission_success,SATISFIED,,0.10,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,C5,E<> transfer_seen,SATISFIED,,0.14,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,G1,accepted --> mission_success,SATISFIED,,0.14,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.10,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_B1,C,S1,B1,4,1,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.11,0,2fd812aae1924a3af80ab811a2c30544fa39d9d97ac81a9834ff9d3a2104b236
+SW_N4_d1_R20_P,C,S1,P,4,1,20,C7,E<> mission_success,SATISFIED,,0.10,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,C5,E<> transfer_seen,SATISFIED,,0.10,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.15,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.11,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R20_P,C,S1,P,4,1,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.11,0,31f85fd8b88893ac500d7eab0c349503f52a762953acb13f6229dd7fa0427125
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,C7,E<> mission_success,NOT_SATISFIED,,0.10,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,C8,E<> mission_failed,SATISFIED,,0.11,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.12,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.09,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.15,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B0,C,S1,B0,4,1,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.18,0,66d23cd18f99b8aab04dceb3089b24fb2b10512aec635173d9c85ad67f0db6b9
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,C7,E<> mission_success,SATISFIED,,0.09,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,C5,E<> transfer_seen,SATISFIED,,0.10,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,G1,accepted --> mission_success,SATISFIED,,0.09,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.09,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_B1,C,S1,B1,4,1,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.10,0,856687c5b48ce1c8321e5375e2374c634dd07d818bfa7ab17c0b9aba364ddabd
+SW_N4_d1_R40_P,C,S1,P,4,1,40,C7,E<> mission_success,SATISFIED,,0.10,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,C5,E<> transfer_seen,SATISFIED,,0.09,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,G1,accepted --> mission_success,SATISFIED,,0.10,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.10,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R40_P,C,S1,P,4,1,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.09,0,ef952725532bc8aac0462092de37abf61e79a7fbd80675e8428ebffd21b9478f
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,C8,E<> mission_failed,SATISFIED,,0.15,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.14,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.16,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.10,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B0,C,S1,B0,4,1,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.09,0,cc28210cdb7d13fc154a065c0b67d122d1063790cb42c71a786cc16435b3bf96
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,C7,E<> mission_success,SATISFIED,,0.09,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,C5,E<> transfer_seen,SATISFIED,,0.11,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.09,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_B1,C,S1,B1,4,1,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.09,0,0ca0f7440d08130995e9356e5b24343a81e7b801f2690ecc1e63078a45938fc1
+SW_N4_d1_R80_P,C,S1,P,4,1,80,C7,E<> mission_success,SATISFIED,,0.09,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,C5,E<> transfer_seen,SATISFIED,,0.09,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.15,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.10,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d1_R80_P,C,S1,P,4,1,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.11,0,dd2067240c4ec9641912b3681e043fbab1984f0205df9a29dcd22722dedcb505
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,C7,E<> mission_success,NOT_SATISFIED,,0.18,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,C8,E<> mission_failed,SATISFIED,,0.10,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.09,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B0,C,S1,B0,4,5,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.10,0,dec584e6d2f56908572d1eab098c26d2c817bc1585647fc30b09476c9705a6f1
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,C7,E<> mission_success,SATISFIED,,0.09,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,C5,E<> transfer_seen,SATISFIED,,0.10,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.11,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.11,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_B1,C,S1,B1,4,5,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.13,0,be39f90f8bfda3b3baf4899b8cbd9f435f71250ec583a5cde14e3a9710ea663e
+SW_N4_d5_R20_P,C,S1,P,4,5,20,C7,E<> mission_success,SATISFIED,,0.11,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,C5,E<> transfer_seen,SATISFIED,,0.15,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.17,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,G1,accepted --> mission_success,SATISFIED,,0.17,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.13,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R20_P,C,S1,P,4,5,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.15,0,00b244b5c6426e7b6f0af9bf741e0783a7d9699847dc9b0c47c3c4a9d6048751
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,C8,E<> mission_failed,SATISFIED,,0.11,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.09,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.09,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B0,C,S1,B0,4,5,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.10,0,388902b3b73b436bab6c0d6c5944f45d9659d22ab880678f522f1dff756aa92c
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,C7,E<> mission_success,SATISFIED,,0.13,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,C5,E<> transfer_seen,SATISFIED,,0.09,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,G1,accepted --> mission_success,SATISFIED,,0.14,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.14,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_B1,C,S1,B1,4,5,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.16,0,6bbed321f782d96bdae9c34a1904bf3ea382210fe41179391c3349953a8771dc
+SW_N4_d5_R40_P,C,S1,P,4,5,40,C7,E<> mission_success,SATISFIED,,0.15,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,C5,E<> transfer_seen,SATISFIED,,0.20,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,G1,accepted --> mission_success,SATISFIED,,0.12,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.10,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R40_P,C,S1,P,4,5,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.14,0,6b6de3f8fbd3eff0226f2b42152eb89284c37d97beff42cc762dcb51341c708a
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,C7,E<> mission_success,NOT_SATISFIED,,0.10,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,C8,E<> mission_failed,SATISFIED,,0.13,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.13,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.17,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.12,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B0,C,S1,B0,4,5,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.15,0,014d2105e943d0f29ac030f53efee7c463d88c46fba0b6ff0a20422c4e24764e
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,C7,E<> mission_success,SATISFIED,,0.10,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,G1,accepted --> mission_success,SATISFIED,,0.17,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.13,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_B1,C,S1,B1,4,5,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.15,0,50230751b602b9ff01fd1cba2e1d4396432f7eef2381fe7ead1ec711aaa3c503
+SW_N4_d5_R80_P,C,S1,P,4,5,80,C7,E<> mission_success,SATISFIED,,0.13,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,C5,E<> transfer_seen,SATISFIED,,0.11,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.10,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d5_R80_P,C,S1,P,4,5,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.13,0,f6265588059cf6e0d43dbe37e290aa1a9d6a3697196b4247448225d7c176eb94
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,C7,E<> mission_success,NOT_SATISFIED,,0.12,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,C8,E<> mission_failed,SATISFIED,,0.10,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.09,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B0,C,S1,B0,4,10,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,2be4a253be6aae3af86f19ee092f0f917a8a6940647f7aa7f52418385356f3b2
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,C7,E<> mission_success,SATISFIED,,0.11,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.17,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,C5,E<> transfer_seen,SATISFIED,,0.20,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.10,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,G1,accepted --> mission_success,SATISFIED,,0.12,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.12,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_B1,C,S1,B1,4,10,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,321f24669864071523076c48485072bb206cddd6ac867290ce60295bb1224411
+SW_N4_d10_R20_P,C,S1,P,4,10,20,C7,E<> mission_success,SATISFIED,,0.11,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,C5,E<> transfer_seen,SATISFIED,,0.10,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.10,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,G1,accepted --> mission_success,SATISFIED,,0.10,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.12,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R20_P,C,S1,P,4,10,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.11,0,ba6207b003c6fdd11a3db5b9145323e493d7cb455919198d401123155151e27c
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,C7,E<> mission_success,NOT_SATISFIED,,0.12,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,C8,E<> mission_failed,SATISFIED,,0.12,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.13,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.15,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.15,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B0,C,S1,B0,4,10,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,44d31c53831f2158fe864a35eacb7d03b83baff1383a04416bce685bd9dc916b
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,C7,E<> mission_success,SATISFIED,,0.11,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,C5,E<> transfer_seen,SATISFIED,,0.13,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.10,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,G1,accepted --> mission_success,SATISFIED,,0.11,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.11,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_B1,C,S1,B1,4,10,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.11,0,608eb42304b4c31a8abf863403fb07a1d33bbe9285c15d205d443bd196e0f700
+SW_N4_d10_R40_P,C,S1,P,4,10,40,C7,E<> mission_success,SATISFIED,,0.10,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,C5,E<> transfer_seen,SATISFIED,,0.10,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.10,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,G1,accepted --> mission_success,SATISFIED,,0.09,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.10,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R40_P,C,S1,P,4,10,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.09,0,04e3768d5d83f15ae43d6e6a35fe2831129d006d1dc6f34d4490babfce2e3be4
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,C8,E<> mission_failed,SATISFIED,,0.09,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.13,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.10,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.10,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B0,C,S1,B0,4,10,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.09,0,545ecad2af6bf9f568eec1b4e66710f9c8f75e37efb3197a3f149e40a85f220d
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,C7,E<> mission_success,SATISFIED,,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,C5,E<> transfer_seen,SATISFIED,,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.08,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,G1,accepted --> mission_success,SATISFIED,,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.09,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_B1,C,S1,B1,4,10,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.10,0,e0778174060fdd52b1c2f63159fa3aeb1a43449c4123d39c9462cb9415b88e44
+SW_N4_d10_R80_P,C,S1,P,4,10,80,C7,E<> mission_success,SATISFIED,,0.10,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,C5,E<> transfer_seen,SATISFIED,,0.09,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.09,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N4_d10_R80_P,C,S1,P,4,10,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.13,0,2342bd6676c213f2ed68a79af07f35764ce35a5961d3f8d74acc2d15465de363
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,C7,E<> mission_success,NOT_SATISFIED,,0.12,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,C8,E<> mission_failed,SATISFIED,,0.11,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.09,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.09,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B0,C,S1,B0,5,1,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.09,0,c6901381fdeeee792c199e7cb8cfc5c4763a4e4687d1c4acef357255fd9ca5dd
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,C7,E<> mission_success,SATISFIED,,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,C5,E<> transfer_seen,SATISFIED,,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,G1,accepted --> mission_success,SATISFIED,,0.10,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_B1,C,S1,B1,5,1,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.09,0,d9b9cf5b1fd144d7ebee11f3428f47ec65b03a173027ce4e88f5739de2aeac3b
+SW_N5_d1_R20_P,C,S1,P,5,1,20,C7,E<> mission_success,SATISFIED,,0.09,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,C5,E<> transfer_seen,SATISFIED,,0.10,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,G1,accepted --> mission_success,SATISFIED,,0.12,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.11,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R20_P,C,S1,P,5,1,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.10,0,db424d91c3c99038617cdb6053df3ed5d1dfb1ebcf2da61414bfa44e6dd35b22
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,C7,E<> mission_success,NOT_SATISFIED,,0.10,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,C8,E<> mission_failed,SATISFIED,,0.09,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.09,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.09,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.09,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.08,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B0,C,S1,B0,5,1,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.10,0,d037a780754e49912be75a9f725afc2a92d085e6132dde2d020259d25e5f83f5
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,C7,E<> mission_success,SATISFIED,,0.10,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,C5,E<> transfer_seen,SATISFIED,,0.09,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.09,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,G1,accepted --> mission_success,SATISFIED,,0.10,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.09,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_B1,C,S1,B1,5,1,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.09,0,862463a461f0ea67aea7fcf586e70c8139d153b4c776e03824f2baa2b2be097a
+SW_N5_d1_R40_P,C,S1,P,5,1,40,C7,E<> mission_success,SATISFIED,,0.09,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,C5,E<> transfer_seen,SATISFIED,,0.11,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.16,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,G1,accepted --> mission_success,SATISFIED,,0.10,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.10,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R40_P,C,S1,P,5,1,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.10,0,92a9c3f6bc064b678780a0b67e544914659bf85baa67fb11dd31fdf7c60e1483
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,C7,E<> mission_success,NOT_SATISFIED,,0.09,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,C8,E<> mission_failed,SATISFIED,,0.10,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.10,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.10,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B0,C,S1,B0,5,1,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.09,0,3cf47e3f8cba7fed8859db412979f1736ff04c1d699cc8ac8aca30469e282db4
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,C7,E<> mission_success,SATISFIED,,0.09,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.09,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,C5,E<> transfer_seen,SATISFIED,,0.09,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,G1,accepted --> mission_success,SATISFIED,,0.11,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,8,0.11,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_B1,C,S1,B1,5,1,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.11,0,746a0da0a94ff4365affa10db4de145336f5154eaafc1fc5cbb32034ad48cfd8
+SW_N5_d1_R80_P,C,S1,P,5,1,80,C7,E<> mission_success,SATISFIED,,0.17,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.14,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,G1,accepted --> mission_success,SATISFIED,,0.17,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,9,0.13,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d1_R80_P,C,S1,P,5,1,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.10,0,f4186fdfa9dbba92227917987bd27cb1bd3bba08662b9d2572c4a8838c66f84a
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,C8,E<> mission_failed,SATISFIED,,0.11,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.13,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.12,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.11,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B0,C,S1,B0,5,5,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,17753b06eb567f88efd4d4b16879fc6d61623016fe6e27f5f068a8bb28db5c53
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,C7,E<> mission_success,SATISFIED,,0.11,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,C5,E<> transfer_seen,SATISFIED,,0.11,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.19,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.12,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.14,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_B1,C,S1,B1,5,5,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.11,0,a4a77a464235fb76ecffcd49affd200e40e7439aae26ad18a24fc7f2486f4391
+SW_N5_d5_R20_P,C,S1,P,5,5,20,C7,E<> mission_success,SATISFIED,,0.11,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,C8,E<> mission_failed,NOT_SATISFIED,,0.11,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,C5,E<> transfer_seen,SATISFIED,,0.10,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.11,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.15,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R20_P,C,S1,P,5,5,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.13,0,ee51a6040bdb9b40d90452feed822de31c3f87c2656807c08fe3420aab2035f4
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,C8,E<> mission_failed,SATISFIED,,0.12,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.11,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.12,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B0,C,S1,B0,5,5,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.24,0,24764c11cb414a55c0389e78d1ae25cc3a825eb3571730d6deb9a4a8a0634acc
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,C7,E<> mission_success,SATISFIED,,0.12,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.13,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,C5,E<> transfer_seen,SATISFIED,,0.13,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.13,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_B1,C,S1,B1,5,5,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,bdab4c43def8dcc15b3474db5254cd1377b981ca218e1b217c643e03e9a03bb0
+SW_N5_d5_R40_P,C,S1,P,5,5,40,C7,E<> mission_success,SATISFIED,,0.12,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,C5,E<> transfer_seen,SATISFIED,,0.12,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.11,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R40_P,C,S1,P,5,5,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.14,0,5f964ebe38117c49ee0571b40453bad9ec27aa08e41283f4a2f26b074d66cf9f
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,C8,E<> mission_failed,SATISFIED,,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.19,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B0,C,S1,B0,5,5,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.11,0,b0f80620c00d768dffecb75beec60f5ab743f54841dda22ebcdf0563f16f2921
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,C7,E<> mission_success,SATISFIED,,0.13,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.15,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.11,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.10,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,28,0.10,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_B1,C,S1,B1,5,5,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.12,0,db174aafc58b06d405c8d2a7cc036760e2863c9b6f7999e6ee98e5aa748b7559
+SW_N5_d5_R80_P,C,S1,P,5,5,80,C7,E<> mission_success,SATISFIED,,0.19,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,C8,E<> mission_failed,NOT_SATISFIED,,0.15,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,C5,E<> transfer_seen,SATISFIED,,0.13,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,G1,accepted --> mission_success,SATISFIED,,0.12,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,29,0.12,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d5_R80_P,C,S1,P,5,5,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.11,0,3697a442aec65e87e72876b80da44ab2eb00baa03fab6cbea4af02e44c237eea
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,C7,E<> mission_success,NOT_SATISFIED,,0.23,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,C8,E<> mission_failed,SATISFIED,,0.11,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.14,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B0,C,S1,B0,5,10,20,M1,sup{mission_success}: final_battery,SATISFIED,0,0.14,0,1f1a491aec91962f0e81f311ecfc53d3fd0440ad50d5f98c085dba90ced0e076
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,C7,E<> mission_success,SATISFIED,,0.13,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,C5,E<> transfer_seen,SATISFIED,,0.11,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.14,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.14,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.13,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,G1,accepted --> mission_success,SATISFIED,,0.13,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.11,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_B1,C,S1,B1,5,10,20,M1,sup{mission_success}: final_battery,SATISFIED,4,0.10,0,1b3c3085d383f4875006fc04b1464232b1acbfa700df9e6970be268939fac782
+SW_N5_d10_R20_P,C,S1,P,5,10,20,C7,E<> mission_success,SATISFIED,,0.17,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,C8,E<> mission_failed,NOT_SATISFIED,,0.14,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,C5,E<> transfer_seen,SATISFIED,,0.11,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.18,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.12,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,G1,accepted --> mission_success,SATISFIED,,0.11,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.10,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R20_P,C,S1,P,5,10,20,M1,sup{mission_success}: final_battery,SATISFIED,16,0.11,0,91169cf43e513b7ea432c85db566e3268bbcdc8879b1a9d53086415ff9d16fd0
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,C7,E<> mission_success,NOT_SATISFIED,,0.14,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,C8,E<> mission_failed,SATISFIED,,0.12,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.13,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,P6,A[] not recoveryObserver.Error,SATISFIED,,0.13,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,G1,accepted --> mission_success,NOT_SATISFIED,,0.14,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.12,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B0,C,S1,B0,5,10,40,M1,sup{mission_success}: final_battery,SATISFIED,0,0.10,0,530d73d413bea24ac7b83be6b7b1c779cd44eb4af2e6f6ba956b87fa3da710f2
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,C7,E<> mission_success,SATISFIED,,0.13,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,C5,E<> transfer_seen,SATISFIED,,0.12,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.13,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.22,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.29,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.14,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_B1,C,S1,B1,5,10,40,M1,sup{mission_success}: final_battery,SATISFIED,4,0.17,0,2cb607549ed08b5074af2f86608d856fad417f326117dbe54b649f4e075f4f94
+SW_N5_d10_R40_P,C,S1,P,5,10,40,C7,E<> mission_success,SATISFIED,,0.13,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,C8,E<> mission_failed,NOT_SATISFIED,,0.12,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,C5,E<> transfer_seen,SATISFIED,,0.12,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.12,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,P6,A[] not recoveryObserver.Error,NOT_SATISFIED,,0.12,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,G1,accepted --> mission_success,SATISFIED,,0.13,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.12,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R40_P,C,S1,P,5,10,40,M1,sup{mission_success}: final_battery,SATISFIED,16,0.13,0,247c024a1a07e4753659d7964f427a2242d35cf7ab31ee80c4132d78d71839cf
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,C7,E<> mission_success,NOT_SATISFIED,,0.11,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,C8,E<> mission_failed,SATISFIED,,0.12,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,C5,E<> transfer_seen,NOT_SATISFIED,,0.10,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,G1,accepted --> mission_success,NOT_SATISFIED,,0.10,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,0,0.11,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B0,C,S1,B0,5,10,80,M1,sup{mission_success}: final_battery,SATISFIED,0,0.10,0,538a1f6a67626a569acbeaddac45d64d8af399031c2986f42fdce5479de8a700
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,C7,E<> mission_success,SATISFIED,,0.11,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,C5,E<> transfer_seen,SATISFIED,,0.10,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.10,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.12,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.09,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,53,0.09,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_B1,C,S1,B1,5,10,80,M1,sup{mission_success}: final_battery,SATISFIED,4,0.09,0,3203a3c35bdc99a38804c64bfd4e49a1a1c55a2367036c3d77d918e535a41733
+SW_N5_d10_R80_P,C,S1,P,5,10,80,C7,E<> mission_success,SATISFIED,,0.09,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,C8,E<> mission_failed,NOT_SATISFIED,,0.10,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,C5,E<> transfer_seen,SATISFIED,,0.12,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,P4,accepted --> (mission_success or mission_failed),SATISFIED,,0.11,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,P5,sos_pending --> (transfer_confirmed or recovery_aborted),SATISFIED,,0.10,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,P6,A[] not recoveryObserver.Error,SATISFIED,,0.12,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,G1,accepted --> mission_success,SATISFIED,,0.10,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,L1,sup{recoveryObserver.Watching and not transfer_confirmed and not recovery_aborted}: recoveryObserver.xr,SATISFIED,54,0.10,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af
+SW_N5_d10_R80_P,C,S1,P,5,10,80,M1,sup{mission_success}: final_battery,SATISFIED,16,0.10,0,90bdf7f663f9d36093ecbedad9a3406e318c0ddfc8d74cdd3244986a813194af

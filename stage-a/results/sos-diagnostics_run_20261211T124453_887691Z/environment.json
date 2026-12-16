@@ -1,0 +1,18 @@
+{
+  "created_utc": "20261211T124453_887691Z",
+  "verifyta": "C:\\Program Files (x86)\\UPPAAL-5.0.0\\bin\\verifyta.exe",
+  "verifyta_sha256": "4c8af2716ff61f3cf35c6d1dc408ccf306d44bb22478e104548a8f0f7a3febe5",
+  "version_label": "UPPAAL 5.0.0",
+  "model": "C:\\Users\\PC\\Downloads\\A_Timed_Automata_Framework_for_SOS_Recovery_andCooperative_Assistance_in_Multi_Robot_Delivery__1_\\experiments\\models\\baseline-bounded-sos-fixed.xml",
+  "model_sha256": "af05be2564c994640f65d464284b6f24e49ba73a31eae36c5b6f57d2ba1838ea",
+  "query_source": "C:\\Users\\PC\\Downloads\\A_Timed_Automata_Framework_for_SOS_Recovery_andCooperative_Assistance_in_Multi_Robot_Delivery__1_\\experiments\\queries\\sos-diagnostics.q",
+  "query_sha256": "099fe965456198fac52325d9613ad4821a0bfeff4e9820c1609a5cdfc1729905",
+  "scenario": "sos-diagnostics",
+  "policy": "legacy",
+  "engine_options": [
+    "-o1"
+  ],
+  "timeout_seconds": 300.0,
+  "resource_metrics": "Not sampled by this runner; retain verifier statistics where emitted",
+  "status": "completed_with_inconclusive_runs"
+}

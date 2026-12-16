@@ -1,11 +1,4 @@
 """Generate the Stage B/C instrumented UPPAAL models, query files and run manifest.
-
-Implements experiments/instrumentation-contract.md as a single-mission model with
-SOS replacement, HELP assistance, confirmed handover, a passive recovery-deadline
-observer, bounded message delays (broadcast, non-blocking), omission, ack loss,
-duplicate delivery, policies B0/B1/P (+ LEGACY negative control) and negative
-controls. Writes everything under stagebc/generated/.
-
 Usage:  python gen_stagebc.py
 """
 from pathlib import Path

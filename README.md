@@ -1,7 +1,6 @@
 # UPPAAL models and verification campaign for SOS recovery and cooperative assistance
 
 Artifact accompanying the paper *Formal Specification and Verification of SOS Recovery and Cooperative Assistance for Wireless Mobile Collaborative Robots in Industry 4.0 Delivery* 
-
 It contains every model, query, script and raw verifier log behind the results in the paper, and nothing else. All verdicts were produced with **UPPAAL 5.0.0** (`verifyta`). UPPAAL is not included; obtain it from <https://uppaal.org> under its own licence.
 
 ## Layout

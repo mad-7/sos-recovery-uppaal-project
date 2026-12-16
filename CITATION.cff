@@ -7,13 +7,16 @@ license: MIT
 authors:
   - family-names: Kahoul
     given-names: Mahdi
-    affiliation: "LINFI Laboratory, Mohamed Khider University, Biskra, Algeria; Sapienza University of Rome, Italy"
+    affiliation: "LINFI Laboratory, Mohamed Khider University, Biskra 07000, Algeria; Sapienza University of Rome, Rome, Italy"
   - family-names: Ramdani
     given-names: Mohamed
-    affiliation: "LINFI Laboratory, Mohamed Khider University, Biskra, Algeria"
+    affiliation: "LINFI Laboratory, Mohamed Khider University, Biskra 07000, Algeria; University of Salento, Lecce, Italy"
+  - family-names: Naidji
+    given-names: Ilyes
+    affiliation: "RLP Laboratory, Mohamed Khider University, Biskra 07000, Algeria"
   - family-names: Kahloul
     given-names: Laid
-    affiliation: "LINFI Laboratory, Mohamed Khider University, Biskra, Algeria"
+    affiliation: "LINFI Laboratory, Mohamed Khider University, Biskra 07000, Algeria"
   - family-names: Khalgui
     given-names: Mohamed
     affiliation: "German International University, Berlin, Germany"

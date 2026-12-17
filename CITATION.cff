@@ -5,7 +5,9 @@ version: 1.0.0
 date-released: 2026-12-16
 license: MIT
 authors:
-  
+   - family-names: 
+    given-names: 
+    affiliation: 
 keywords:
   - timed automata
   - UPPAAL
